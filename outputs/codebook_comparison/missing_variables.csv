@@ -1,0 +1,9 @@
+dataset,variable,expected_code,actually_present,notes
+NHANES_2017_2020,BPXSY1,BPXSY1,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXSY2,BPXSY2,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXSY3,BPXSY3,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXSY4,BPXSY4,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXDI1,BPXDI1,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXDI2,BPXDI2,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXDI3,BPXDI3,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
+NHANES_2017_2020,BPXDI4,BPXDI4,FALSE,Auscultatory BP variables absent in P_ pre-pandemic cycle; oscillometric BPXOSY1-3 / BPXODI1-3 used per documented cycle change. See PROTOCOL_QUESTIONS.md.
