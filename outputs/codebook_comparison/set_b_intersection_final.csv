@@ -1,0 +1,31 @@
+feature,available_in_both,nhanes_source,knhanes_source,notes
+bun,True,LBXSBU,HE_BUN,Blood urea nitrogen serum measurement available in both
+bun_creatinine_ratio,True,derived,derived,Derived from BUN / serum_creatinine
+tg_hdl_ratio,True,derived,derived,Derived from triglycerides / HDL
+tc_hdl_ratio,True,derived,derived,Derived from total_cholesterol / HDL
+ldl_hdl_ratio,True,derived,derived,Derived from Martin-Hopkins LDL / HDL
+non_hdl,True,derived,derived,Derived from total_cholesterol - HDL
+alt,True,LBXSATSI,HE_alt,ALT (SGPT)
+ast,True,LBXSASSI,HE_ast,AST (SGOT)
+hemoglobin,True,LBXHGB,HE_HB,Whole-blood hemoglobin
+hematocrit,True,LBXHCT,HE_HCT,Hematocrit
+rbc,True,LBXRBCSI,HE_RBC,Red blood cell count
+wbc,True,LBXWBCSI,HE_WBC,White blood cell count (total only; differential unavailable in KNHANES)
+platelets,True,LBXPLTSI,HE_Bplt,Platelet count
+alcohol_category,True,derived,derived,Recoded none/moderate/heavy from each cohort's frequency-by-quantity items
+pa_met_min_week,True,derived,derived,MET-minutes/week from PAQ (NHANES) and BE3_* GPAQ (KNHANES)
+pa_category,True,derived,derived,AHA inactive/meets/exceeds derived from MET-minutes/week
+education_2level,True,DMDEDUC2,edu,Harmonized 2-level <=HS / college_plus
+indfmpir,True,INDFMPIR,incm5,NHANES poverty income ratio + KNHANES household income quintile
+income_quintile_harmonized,True,derived,derived,Population-weighted quintiles within each dataset
+alp,False,LBXSAPSI,(absent),No alkaline phosphatase variable found in KNHANES VIII public SPSS labels (HE_ALP / HE_AlkP confirmed absent)
+ggt,False,LBXSGTSI,(absent),No gamma-glutamyl transferase variable found in KNHANES VIII public SPSS labels
+total_bilirubin,False,LBXSTB,(absent),No total bilirubin variable found in KNHANES VIII (only urine bilirubin HE_Ubil)
+serum_albumin,False,LBXSAL,(absent),No serum albumin variable found in KNHANES VIII (HE_alb / HE_ALB confirmed absent; only urine HE_Ualb)
+total_protein,False,LBXSTP,(absent),No total-protein variable found in KNHANES VIII (HE_TP / HE_TPRO confirmed absent; only urine HE_Upro)
+sodium,False,LBXSNASI,(absent),No serum sodium variable found in KNHANES VIII (HE_Na confirmed absent; only urine HE_UNa and dietary N_NA)
+potassium,False,LBXSKSI,(absent),No serum potassium variable found in KNHANES VIII (HE_K confirmed absent; only urine HE_Ukal and dietary N_K)
+calcium,False,LBXSCA,(absent),No serum calcium variable found in KNHANES VIII (HE_Ca confirmed absent; only dietary N_CA and TLS_CA)
+phosphate,False,LBXSPH,(absent),No serum phosphate variable found in KNHANES VIII (HE_P confirmed absent)
+neutrophils_pct,False,LBXNEPCT,(absent),No differential-count neutrophil percentage variable found in KNHANES VIII
+lymphocytes_pct,False,LBXLYPCT,(absent),No differential-count lymphocyte percentage variable found in KNHANES VIII

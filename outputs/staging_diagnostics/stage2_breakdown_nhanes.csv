@@ -1,0 +1,6 @@
+dataset,stage2_criterion,n_with_criterion_among_stage2,pct_of_stage2,denominator_stage2_n
+NHANES_2017_2020,hypertension_AHA_CKM_SBP130_DBP80_or_meds,3010,84.65,3556
+NHANES_2017_2020,hypertriglyceridemia_TG_ge_135,643,18.08,3556
+NHANES_2017_2020,metabolic_syndrome_NCEP_ATP_III,1451,40.8,3556
+NHANES_2017_2020,diabetes_HbA1c_FG_meds_or_self,839,23.59,3556
+NHANES_2017_2020,moderate_or_high_KDIGO_CKD,680,19.12,3556

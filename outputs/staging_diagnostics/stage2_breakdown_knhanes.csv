@@ -1,0 +1,6 @@
+dataset,stage2_criterion,n_with_criterion_among_stage2,pct_of_stage2,denominator_stage2_n
+KNHANES_2019_2021,hypertension_AHA_CKM_SBP130_DBP80_or_meds,7192,75.3,9551
+KNHANES_2019_2021,hypertriglyceridemia_TG_ge_135,4887,51.17,9551
+KNHANES_2019_2021,metabolic_syndrome_NCEP_ATP_III,4587,48.03,9551
+KNHANES_2019_2021,diabetes_HbA1c_FG_meds_or_self,1850,19.37,9551
+KNHANES_2019_2021,moderate_or_high_KDIGO_CKD,1058,11.08,9551

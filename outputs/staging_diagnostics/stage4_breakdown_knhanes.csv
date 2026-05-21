@@ -1,0 +1,6 @@
+dataset,condition,source_column,n_yes_among_stage4,pct_of_stage4,denominator_stage4_n,available_in_dataset
+KNHANES_2019_2021,MI,self_reported_mi,196,23.06,850,True
+KNHANES_2019_2021,angina,self_reported_angina,362,42.59,850,True
+KNHANES_2019_2021,stroke,self_reported_stroke,371,43.65,850,True
+KNHANES_2019_2021,CHD,self_reported_chd,0,0.0,850,True
+KNHANES_2019_2021,heart_failure,self_reported_hf,0,0.0,850,True
