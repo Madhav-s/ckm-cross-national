@@ -58,25 +58,26 @@ def recode_smoking_nhanes(smq020: pd.Series, smq040: pd.Series) -> pd.DataFrame:
     )
 
 
-def recode_smoking_knhanes(bs3_1: pd.Series, bs3_2: pd.Series) -> pd.DataFrame:
+def recode_smoking_knhanes(bs1_1: pd.Series, bs3_1: pd.Series) -> pd.DataFrame:
     """KNHANES analogue of `recode_smoking_nhanes`.
 
     KNHANES coding (VIII):
-        BS3_1: lifetime smoking >= 5 packs           (1=yes, 2=no, 8=refused, 9=DK)
-        BS3_2: current smoking status               (1=every day, 2=some days,
-                                                     3=not at all, 8/9=refused/DK)
+        BS1_1: lifetime cigarette smoking status
+               (1/2 = ever-smoker branches, 3 = never, 9 = unknown)
+        BS3_1: current smoking status
+               (1=every day, 2=some days, 3=not at all, 8=inapplicable, 9=unknown)
     """
-    ever = bs3_1.where(bs3_1.isin([1, 2]))
-    now = bs3_2.where(bs3_2.isin([1, 2, 3]))
+    ever = bs1_1.where(bs1_1.isin([1, 2, 3]))
+    now = bs3_1.where(bs3_1.isin([1, 2, 3]))
 
-    current = pd.Series(np.nan, index=bs3_1.index, dtype="float64")
-    status = pd.Series(np.nan, index=bs3_1.index, dtype="object")
+    current = pd.Series(np.nan, index=bs1_1.index, dtype="float64")
+    status = pd.Series(np.nan, index=bs1_1.index, dtype="object")
 
-    never_mask = ever == 2
+    never_mask = ever == 3
     status[never_mask] = "never"
     current[never_mask] = 0
 
-    ever_yes = ever == 1
+    ever_yes = ever.isin([1, 2])
     current_mask = ever_yes & now.isin([1, 2])
     former_mask = ever_yes & (now == 3)
 
@@ -86,7 +87,7 @@ def recode_smoking_knhanes(bs3_1: pd.Series, bs3_2: pd.Series) -> pd.DataFrame:
     current[former_mask] = 0
     return pd.DataFrame(
         {"smoking_current": current, "smoking_status": status},
-        index=bs3_1.index,
+        index=bs1_1.index,
     )
 
 
@@ -154,6 +155,59 @@ def recode_alcohol_nhanes(alq121: pd.Series, alq130: pd.Series,
     return cat
 
 
+# KNHANES BD1_11: one-year drinking frequency. Code labels are ordinal in the
+# public data; 6 and 8 are non-drinking / inapplicable branches in VIII.
+BD1_11_DAYS_PER_WEEK = {
+    1: 0.25,    # about once per month or less
+    2: 0.75,    # 2-4 times/month
+    3: 1.5,     # 1-2 times/week lower bin
+    4: 3.5,     # 2-4 times/week
+    5: 5.5,     # >=4 times/week
+    6: 0.0,     # no drinking in past year
+    8: 0.0,     # inapplicable / lifetime non-drinker
+}
+
+BD2_1_DRINKS_PER_DAY = {
+    1: 1.5,     # 1-2 drinks
+    2: 3.5,     # 3-4 drinks
+    3: 5.5,     # 5-6 drinks
+    4: 8.0,     # 7-9 drinks
+    5: 10.0,    # >=10 drinks; conservative lower bound
+}
+
+
+def recode_alcohol_knhanes(bd1_11: pd.Series, bd2_1: pd.Series,
+                           sex: pd.Series) -> pd.Series:
+    """Return alcohol category for KNHANES VIII.
+
+    Thresholds match NHANES: none = 0 drinks/week; moderate <=7/wk for women
+    or <=14/wk for men; heavy above. Korean standard drink is documented as
+    approximately comparable to a US standard drink for this harmonized flag.
+    """
+    freq = bd1_11.where(bd1_11.isin(BD1_11_DAYS_PER_WEEK))
+    days_per_week = freq.map(BD1_11_DAYS_PER_WEEK)
+    qty = bd2_1.where(bd2_1.isin(BD2_1_DRINKS_PER_DAY)).map(BD2_1_DRINKS_PER_DAY)
+
+    drinks_per_week = days_per_week * qty
+    none_mask = days_per_week == 0
+    drinks_per_week[none_mask] = 0.0
+
+    cat = pd.Series(np.nan, index=bd1_11.index, dtype="object")
+    cat[none_mask] = "none"
+
+    female = sex == 0
+    male = sex == 1
+    moderate_mask = (drinks_per_week > 0) & (
+        ((female & (drinks_per_week <= 7))) | ((male & (drinks_per_week <= 14)))
+    )
+    heavy_mask = (
+        (female & (drinks_per_week > 7)) | (male & (drinks_per_week > 14))
+    )
+    cat[moderate_mask] = "moderate"
+    cat[heavy_mask] = "heavy"
+    return cat
+
+
 # ---------------------------------------------------------------------------
 # Physical activity (NHANES PAQ)
 # ---------------------------------------------------------------------------
@@ -203,6 +257,48 @@ def categorize_aha_activity(met_min_week: pd.Series) -> pd.Series:
     cat[notna & (met_min_week >= 600) & (met_min_week <= 1200)] = "meets"
     cat[notna & (met_min_week > 1200)] = "exceeds"
     return cat
+
+
+def met_minutes_per_week_knhanes(df: pd.DataFrame) -> pd.Series:
+    """Total MET-minutes/week from KNHANES GPAQ-style BE3 variables.
+
+    Vigorous work/leisure -> 8 MET; moderate work/leisure and transport -> 4
+    MET. Walking is not added separately because transport already captures
+    walking/bicycling for travel in the GPAQ block.
+    """
+
+    def _duration(hours_col: str, mins_col: str) -> pd.Series:
+        hours = pd.to_numeric(df[hours_col], errors="coerce")
+        mins = pd.to_numeric(df[mins_col], errors="coerce")
+        hours = hours.where((hours >= 0) & (hours <= 24))
+        mins = mins.where((mins >= 0) & (mins < 60))
+        return hours.fillna(0) * 60 + mins.fillna(0)
+
+    def _component(yes_col: str, days_col: str, hours_col: str,
+                   mins_col: str, met: float) -> np.ndarray:
+        yes = df[yes_col].where(df[yes_col].isin([1, 2]))
+        days = pd.to_numeric(df[days_col], errors="coerce")
+        days = days.where(days.between(1, 7))
+        duration = _duration(hours_col, mins_col)
+        return np.where(yes == 1, met * days * duration, 0.0)
+
+    components = [
+        _component("BE3_71", "BE3_72", "BE3_73", "BE3_74", 8),
+        _component("BE3_81", "BE3_82", "BE3_83", "BE3_84", 4),
+        _component("BE3_75", "BE3_76", "BE3_77", "BE3_78", 8),
+        _component("BE3_85", "BE3_86", "BE3_87", "BE3_88", 4),
+        _component("BE3_91", "BE3_92", "BE3_93", "BE3_94", 4),
+    ]
+    total = np.sum(components, axis=0)
+    any_present = (
+        df["BE3_71"].isin([1, 2])
+        | df["BE3_81"].isin([1, 2])
+        | df["BE3_75"].isin([1, 2])
+        | df["BE3_85"].isin([1, 2])
+        | df["BE3_91"].isin([1, 2])
+    )
+    return pd.Series(np.where(any_present, total, np.nan),
+                     index=df.index, dtype="float64")
 
 
 # ---------------------------------------------------------------------------

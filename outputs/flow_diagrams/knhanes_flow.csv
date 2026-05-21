@@ -1,0 +1,6 @@
+step,n_after,n_dropped_at_step
+0. all KNHANES VIII participants,22559,0
+1. age >= 20,18511,4048
+2. not pregnant (HE_prg != 1),18461,50
+3. dialysis exclusion not applied: no clean dialysis variable,18461,0
+4. all 5 staging domains non-missing,17019,1442
