@@ -45,6 +45,7 @@ NHANES_FILES = {
         "SEQN",
         "BPQ020",   # ever told had hypertension
         "BPQ050A",  # currently taking antihypertensive
+        "BPQ080",   # doctor told you had high cholesterol
         "BPQ090D",  # ever told to take cholesterol-lowering med
         "BPQ100D",  # now taking cholesterol-lowering med
     ],

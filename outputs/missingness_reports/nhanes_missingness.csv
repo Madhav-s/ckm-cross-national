@@ -24,9 +24,9 @@ NHANES_2017_2020,smoking_current,6992,4,0.06
 NHANES_2017_2020,smoking_status,6992,4,0.06
 NHANES_2017_2020,has_diabetes,6992,0,0.0
 NHANES_2017_2020,has_hypertension,6992,0,0.0
-NHANES_2017_2020,on_antihypertensive,6992,4523,64.69
-NHANES_2017_2020,on_lipid_lowering,6992,4885,69.87
-NHANES_2017_2020,on_glucose_lowering,6992,0,0.0
+NHANES_2017_2020,on_antihypertensive,6992,242,3.46
+NHANES_2017_2020,on_lipid_lowering,6992,31,0.44
+NHANES_2017_2020,on_glucose_lowering,6992,172,2.46
 NHANES_2017_2020,self_reported_mi,6992,9,0.13
 NHANES_2017_2020,self_reported_angina,6992,32,0.46
 NHANES_2017_2020,self_reported_stroke,6992,11,0.16
@@ -62,7 +62,6 @@ NHANES_2017_2020,lymphocytes_pct,6992,6,0.09
 NHANES_2017_2020,alcohol_category,6992,814,11.64
 NHANES_2017_2020,pa_met_min_week,6992,32,0.46
 NHANES_2017_2020,pa_category,6992,32,0.46
-NHANES_2017_2020,education,6992,5,0.07
+NHANES_2017_2020,education_2level,6992,5,0.07
 NHANES_2017_2020,indfmpir,6992,876,12.53
 NHANES_2017_2020,income_quintile_harmonized,6992,876,12.53
-NHANES_2017_2020,urban_rural,6992,6992,100.0

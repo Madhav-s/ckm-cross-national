@@ -11,7 +11,7 @@ Conventions
 - Smoking (3-level): "never" / "former" / "current".
 - Alcohol (3-level): "none" / "moderate" / "heavy".
 - Physical activity (3-level): "inactive" / "meets" / "exceeds".
-- Education (3-level): "<=HS" / "college" / "postgrad".
+- Education (2-level): "<=HS" / "college_plus".
 """
 
 from __future__ import annotations
@@ -210,7 +210,7 @@ def categorize_aha_activity(met_min_week: pd.Series) -> pd.Series:
 # ---------------------------------------------------------------------------
 
 def recode_education_nhanes(dmdeduc2: pd.Series) -> pd.Series:
-    """NHANES DMDEDUC2 -> harmonized 3-level education.
+    """NHANES DMDEDUC2 -> harmonized 2-level education.
 
     DMDEDUC2 (NHANES P_DEMO):
         1 = <9th grade
@@ -220,36 +220,36 @@ def recode_education_nhanes(dmdeduc2: pd.Series) -> pd.Series:
         5 = college grad +
         7 = refused, 9 = DK
 
-    Mapping (pre-registered; granularity loss documented):
+    Mapping (checkpoint modification; granularity loss documented):
         1, 2, 3      -> "<=HS"
-        4, 5         -> "college"   (DMDEDUC2 does not split postgrad)
+        4, 5         -> "college_plus" (DMDEDUC2 does not split postgrad)
         7, 9, other  -> NaN
     """
     out = pd.Series(np.nan, index=dmdeduc2.index, dtype="object")
     out[dmdeduc2.isin([1, 2, 3])] = "<=HS"
-    out[dmdeduc2.isin([4, 5])] = "college"
+    out[dmdeduc2.isin([4, 5])] = "college_plus"
     return out
 
 
 def recode_education_knhanes(edu: pd.Series) -> pd.Series:
-    """KNHANES `edu` -> harmonized 3-level education.
+    """KNHANES `edu` -> harmonized 2-level education.
 
     KNHANES VIII edu coding:
         1 = elementary or less
         2 = middle school
         3 = high school
         4 = college or more
-    Mapping (pre-registered):
-        1, 2, 3      -> "<=HS"
-        4            -> "college"
+    Provisional mapping until Korean co-investigator verifies VIII codebook:
+        bottom levels -> "<=HS"
+        top levels    -> "college_plus"
         other        -> NaN
 
-    Note: KNHANES does not separate postgrad in `edu` either; we therefore
-    do not emit "postgrad" for either dataset in the harmonized column.
+    The NHANES side cannot separate postgraduate education; therefore the
+    cross-national harmonized column is two-level for both datasets.
     """
     out = pd.Series(np.nan, index=edu.index, dtype="object")
-    out[edu.isin([1, 2, 3])] = "<=HS"
-    out[edu == 4] = "college"
+    out[edu.isin([1, 2])] = "<=HS"
+    out[edu.isin([3, 4])] = "college_plus"
     return out
 
 

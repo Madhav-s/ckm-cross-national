@@ -1,1 +1,73 @@
 variable,set,nhanes_source,knhanes_source,unit,recode_rule,notes
+SEQN,id,SEQN,,,,NHANES participant identifier
+WTMECPRP,survey_design,WTMECPRP,,,,Pre-pandemic MEC examination weight; primary NHANES analytic weight
+WTINTPRP,survey_design,WTINTPRP,,,,Pre-pandemic interview weight
+SDMVSTRA,survey_design,SDMVSTRA,,,,Masked variance stratum
+SDMVPSU,survey_design,SDMVPSU,,,,Masked variance PSU
+age,A,RIDAGEYR,,years,,
+sex,A,RIAGENDR,,,"0=F, 1=M",
+is_asian,A,RIDRETH3 == 6,,,"1 if RIDRETH3 == 6, else 0",
+ridreth3,A,RIDRETH3,,,,
+bmi,A,BMXBMI,,kg/m^2,,
+waist,A,BMXWAIST,,cm,,
+sbp_mean,A,BPXOSY1-3,,mmHg,,Both NHANES 2017-March 2020 and KNHANES VIII use automated oscillometric blood pressure measurement; the cross-national comparison is therefore measurement-mode-consistent.
+dbp_mean,A,BPXODI1-3,,mmHg,,Both NHANES 2017-March 2020 and KNHANES VIII use automated oscillometric blood pressure measurement; the cross-national comparison is therefore measurement-mode-consistent.
+bp_rule_used,A,derived,,,drop first reading if 3 valid; mean available if 1-2 valid,
+total_cholesterol,A,LBXTC,,mg/dL,,
+hdl,A,LBDHDD,,mg/dL,,
+triglycerides,A,LBXTR,,mg/dL,,Fasting subsample only. PREVENT-based Stage 3 classification and fasting glucose-based prediabetes classification rely on the NHANES fasting subsample (about 50% of the analytic dataset); equivalent restrictions apply downstream in any analyses requiring these variables.
+ldl_martin_hopkins,A,derived,,mg/dL,,"Derived from TC, HDL, TG using Martin-Hopkins 180-cell factor; fasting TG missingness propagates."
+fasting_glucose,A,LBXGLU,,mg/dL,,Fasting subsample only. PREVENT-based Stage 3 classification and fasting glucose-based prediabetes classification rely on the NHANES fasting subsample (about 50% of the analytic dataset); equivalent restrictions apply downstream in any analyses requiring these variables.
+hba1c,A,LBXGH,,%,,
+serum_creatinine,A,LBXSCR,,mg/dL,,
+egfr_ckd_epi_2021,A,derived,,mL/min/1.73m^2,,
+urine_albumin,A,URXUMA,,mg/L,,
+urine_creatinine,A,URXUCR,,mg/dL,,
+uacr,A,derived,,mg/g,,
+kdigo_category,A,derived,,,,
+smoking_current,A,"SMQ020, SMQ040",,,"1=current every/some days, 0=never/former",
+smoking_status,A,"SMQ020, SMQ040",,,never/former/current,
+has_diabetes,A,"DIQ010, DIQ050, DIQ070, LBXGH, LBXGLU",,,,
+has_hypertension,A,"BPQ020, BPQ050A, BPXOSY*, BPXODI*",,,,
+on_antihypertensive,A,"BPQ020, BPQ050A",,,NHANES skip-pattern recode using BPQ020 gateway and BPQ050A medication question,
+on_lipid_lowering,A,"BPQ080, BPQ090D, BPQ100D",,,"NHANES skip-pattern recode using BPQ080 high-cholesterol gateway, BPQ090D prescription advice, and BPQ100D current medication question",
+on_glucose_lowering,A,"DIQ010, DIQ050, DIQ070",,,1 if DIQ050==1 or DIQ070==1; 0 if DIQ010==2 or diagnosed with both medication questions no,
+self_reported_mi,A,MCQ160E,,,,
+self_reported_angina,A,MCQ160D,,,,
+self_reported_stroke,A,MCQ160F,,,,
+self_reported_chd,A,MCQ160C,,,,
+self_reported_hf,A,MCQ160B,,,,
+prevent_10yr_total_cvd,A,derived,,%,,AHA PREVENT 10-year total CVD base model; NaN outside validated ranges.
+ckm_stage,A,derived,,,,
+ckm_stage_sensitivity_prevent10,A,derived,,,,
+bun,B,LBXSBU,,mg/dL,,
+bun_creatinine_ratio,B,derived,,,,
+tg_hdl_ratio,B,derived,,,,
+tc_hdl_ratio,B,derived,,,,
+ldl_hdl_ratio,B,derived,,,,
+non_hdl,B,derived,,,,
+alt,B,LBXSATSI,,U/L,,
+ast,B,LBXSASSI,,U/L,,
+alp,B,LBXSAPSI,,U/L,,
+ggt,B,LBXSGTSI,,U/L,,
+total_bilirubin,B,LBXSTB,,mg/dL,,
+serum_albumin,B,LBXSAL,,g/dL,,
+total_protein,B,LBXSTP,,g/dL,,
+sodium,B,LBXSNASI,,mmol/L,,
+potassium,B,LBXSKSI,,mmol/L,,
+calcium,B,LBXSCA,,mg/dL,,
+phosphate,B,LBXSPH,,mg/dL,,
+hemoglobin,B,LBXHGB,,g/dL,,
+hematocrit,B,LBXHCT,,%,,
+rbc,B,LBXRBCSI,,million cells/uL,,
+wbc,B,LBXWBCSI,,thousand cells/uL,,
+platelets,B,LBXPLTSI,,thousand cells/uL,,
+neutrophils_pct,B,LBXNEPCT,,%,,
+lymphocytes_pct,B,LBXLYPCT,,%,,
+alcohol_category,B,"ALQ121, ALQ130",,,,
+pa_met_min_week,B,"PAQ605/610/615, PAQ620/625/630, PAQ650/655/660, PAQ665/670/675",,MET-min/week,,
+pa_category,B,derived from pa_met_min_week,,,"inactive <600, meets 600-1200, exceeds >1200 MET-min/week",
+education_2level,B,DMDEDUC2,,,<=HS vs college_plus,2-level harmonized education category. NHANES DMDEDUC2 does not separately code postgraduate education in the 2017-March 2020 cycle; the originally planned 3-level harmonization (<=HS / college / postgraduate) is not achievable from these data.
+indfmpir,B,INDFMPIR,,,,
+income_quintile_harmonized,B,INDFMPIR + WTMECPRP,,,population-weighted quintiles within NHANES using WTMECPRP,
+urban_rural,B,not available in NHANES public-use,town_t (to verify),,not emitted for NHANES,Dropped from NHANES processed output. NHANES public-use files do not reliably provide participant-level urban/rural residence; urban/rural will be KNHANES-only and cannot support cross-national comparison.
