@@ -1,0 +1,43 @@
+# Project policy: never commit raw or processed data
+/data/raw/
+/data/processed/
+/data/interim/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtualenvs and conda
+.venv/
+venv/
+env/
+.env
+.conda/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+
+# Lock files we want to keep are committed explicitly
+# (conda-lock.yml stays tracked; pip caches do not)
+pip-wheel-metadata/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
