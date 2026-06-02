@@ -1,0 +1,7 @@
+cohort,outcome,best_deep_variant,deep_auroc,best_knn_strategy,knn_auroc,delta_deep_minus_knn
+knhanes,ckd_lab,focal_unweighted,0.8300157745954171,euclidean_k25,0.7817755424524957,0.04824023214292139
+knhanes,cvd,weighted_bce_survey_weighted,0.8939373181068608,manhattan_k25,0.8111731991407032,0.08276411896615765
+knhanes,stage4_ckm,weighted_bce_survey_weighted,0.8952615400872324,manhattan_k25,0.8152873665843332,0.07997417350289915
+nhanes,ckd_lab,weighted_bce_unweighted,0.8115619824404132,euclidean_k25,0.7284991251582202,0.08306285728219298
+nhanes,cvd,weighted_bce_survey_weighted,0.7638999157584384,manhattan_k25,0.7870788158374931,-0.023178900079054654
+nhanes,stage4_ckm,weighted_bce_unweighted,0.7606202950313277,manhattan_k25,0.7785630577296885,-0.017942762698360815

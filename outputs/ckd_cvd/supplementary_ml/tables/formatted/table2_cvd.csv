@@ -1,0 +1,29 @@
+panel,row_type,Model,AUROC,F1,Sensitivity,Specificity,TP
+"NHANES (n=2331, events=281)",panel,,,,,,
+"NHANES (n=2331, events=281)",model,Logistic regression,0.824,0.432,0.651,0.813,183
+"NHANES (n=2331, events=281)",model,Random forest,0.817,0.418,0.491,0.882,138
+"NHANES (n=2331, events=281)",model,XGBoost,0.792,0.296,0.246,0.943,69
+"NHANES (n=2331, events=281)",model,LightGBM,0.795,0.312,0.288,0.923,81
+"NHANES (n=2331, events=281)",model,SVM (RBF),0.809,0.387,0.388,0.915,109
+"NHANES (n=2331, events=281)",model,Neural net (shallow),0.815,0.438,0.548,0.869,154
+"NHANES (n=2331, events=281)",model,CatBoost,0.786,0.294,0.267,0.925,75
+"NHANES (n=2331, events=281)",model,Neural net (deep),0.806,0.417,0.541,0.856,152
+"NHANES (n=2331, events=281)",model,FT-Transformer,0.572,0.230,0.893,0.197,251
+"NHANES (n=2331, events=281)",divider,Supplementary methods,,,,,
+"NHANES (n=2331, events=281)",model,Deep MTL (best variant),0.764,0.392,0.420,0.917,118
+"NHANES (n=2331, events=281)",model,KNN (best strategy),0.787,0.330,0.338,0.918,95
+"NHANES (n=2331, events=281)",model,Best SMOTE strategy,0.744,0.436,0.449,0.929,126
+"KNHANES (n=5673, events=279)",panel,,,,,,
+"KNHANES (n=5673, events=279)",model,Logistic regression,0.846,0.268,0.380,0.925,106
+"KNHANES (n=5673, events=279)",model,Random forest,0.849,0.267,0.308,0.948,86
+"KNHANES (n=5673, events=279)",model,XGBoost,0.823,0.199,0.158,0.978,44
+"KNHANES (n=5673, events=279)",model,LightGBM,0.819,0.234,0.229,0.962,64
+"KNHANES (n=5673, events=279)",model,SVM (RBF),0.825,0.244,0.283,0.946,79
+"KNHANES (n=5673, events=279)",model,Neural net (shallow),0.838,0.277,0.341,0.942,95
+"KNHANES (n=5673, events=279)",model,CatBoost,0.824,0.248,0.229,0.968,64
+"KNHANES (n=5673, events=279)",model,Neural net (deep),0.834,0.256,0.376,0.919,105
+"KNHANES (n=5673, events=279)",model,FT-Transformer,0.521,0.006,0.004,0.994,1
+"KNHANES (n=5673, events=279)",divider,Supplementary methods,,,,,
+"KNHANES (n=5673, events=279)",model,Deep MTL (best variant),**0.894**,0.235,0.209,0.977,58
+"KNHANES (n=5673, events=279)",model,KNN (best strategy),0.811,0.232,0.280,0.955,78
+"KNHANES (n=5673, events=279)",model,Best SMOTE strategy,**0.885**,**0.310**,**0.480**,0.937,**134**

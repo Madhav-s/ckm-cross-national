@@ -1,0 +1,2 @@
+cohort,label,qwk,within_one_accuracy,spearman_rho,kendall_tau_b,exact_accuracy,two_stage_error_rate,pct_pred_stage2,recall_stage3,n_test,recall_stage0,recall_stage1,recall_stage2,model,recalibration,evaluation,qwk_ci_lower,qwk_ci_upper
+KNHANES,transport_strict,0.6660773836727076,0.949944382647386,0.6402413943395446,0.5896979844720758,0.6635150166852057,0.0485724879495736,0.6023359288097887,0.2773722627737226,5394,0.8821081830790569,0.24321608040201004,0.7711515863689776,ensemble_xgb_lgb,none,transport_strict,0.6475889139048558,0.6840423747691008

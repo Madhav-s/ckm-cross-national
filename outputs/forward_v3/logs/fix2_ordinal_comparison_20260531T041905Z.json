@@ -1,0 +1,7 @@
+{
+  "step": "fix2_ordinal_comparison",
+  "timestamp": "20260531T041905Z",
+  "best": "xgboost_softmax",
+  "best_qwk": 0.4731997674939058,
+  "hash_pass": true
+}

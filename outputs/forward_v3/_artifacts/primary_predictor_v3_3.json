@@ -1,0 +1,5 @@
+{
+  "primary_predictor": "cumulative",
+  "role": "primary",
+  "pick_rule": "cumulative QWK >= softmax QWK on both cohorts"
+}

@@ -1,0 +1,3 @@
+cohort,cvd_prevalence_pct,stage4_prevalence_pct,delta_stage4_minus_cvd_pp,n_kidney_only_severe_no_cvd,check_stage4_gt_cvd
+NHANES,9.87467489103014,10.026749086468126,0.1520741954379859,24,True
+KNHANES,3.8001449952165722,3.9833452663291373,0.18320027111256507,41,True

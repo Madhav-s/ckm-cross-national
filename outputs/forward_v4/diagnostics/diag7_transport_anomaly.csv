@@ -1,0 +1,2 @@
+nhanes_test_egfr_median,knhanes_egfr_median,nhanes_test_prev,knhanes_prev,locked_threshold,kn_strict_auroc,kn_strict_f1,recalibration_used_in_strict,tp,fp,fn,tn
+96.93505918581394,99.4362412178196,0.13344887348353554,0.08709319526627218,0.142477,0.6905502131767084,0.24726631393298062,False,701,3556,712,11255

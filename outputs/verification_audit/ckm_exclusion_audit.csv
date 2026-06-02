@@ -1,0 +1,9 @@
+dataset,criterion,variable_used,n_eligible_for_exclusion,percent_of_full_sample,n_in_stage4,percent_of_stage4
+NHANES_2017_2020,dialysis,KIQ025 excluded upstream,0.0,0.0,0.0,0.0
+NHANES_2017_2020,active_malignancy_on_treatment,"Unavailable: P_MCQ has MCQ220/MCQ230 cancer history/type, but no active-treatment variable in the downloaded public file",,,,
+NHANES_2017_2020,prior_solid_organ_transplant,No clean variable found in wide inventory,0.0,0.0,0.0,0.0
+NHANES_2017_2020,esrd_egfr_lt_15,egfr_ckd_epi_2021 < 15,1.0,0.014,0.0,0.0
+KNHANES_2019_2021,dialysis,No clean dialysis variable in public files,0.0,0.0,0.0,0.0
+KNHANES_2019_2021,active_malignancy_on_treatment,Any DC*_pt == 1 (currently undergoing treatment),211.0,1.24,16.0,1.882
+KNHANES_2019_2021,prior_solid_organ_transplant,No clean variable found in wide inventory,0.0,0.0,0.0,0.0
+KNHANES_2019_2021,esrd_egfr_lt_15,egfr_ckd_epi_2021 < 15,12.0,0.071,1.0,0.118

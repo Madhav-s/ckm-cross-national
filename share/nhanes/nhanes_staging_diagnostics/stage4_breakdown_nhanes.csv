@@ -1,0 +1,6 @@
+dataset,condition,source_column,n,pct_of_stage4,denominator_stage4_n
+NHANES_2017_2020,MI,self_reported_mi,315,37.23,846
+NHANES_2017_2020,angina,self_reported_angina,178,21.04,846
+NHANES_2017_2020,stroke,self_reported_stroke,334,39.48,846
+NHANES_2017_2020,CHD,self_reported_chd,308,36.41,846
+NHANES_2017_2020,heart_failure,self_reported_hf,250,29.55,846

@@ -49,6 +49,7 @@ from recoding import (  # noqa: E402
     recode_education_knhanes,
     recode_smoking_knhanes,
 )
+from harmonize_v2_extras import apply_knhanes_v2  # noqa: E402
 
 
 RAW_DIR = ROOT / "data" / "raw" / "knhanes"
@@ -127,6 +128,14 @@ SOURCE_COLS = [
     "HE_HP", "HE_DM_HbA1c",
     "HE_BUN", "HE_ast", "HE_alt",
     "HE_HB", "HE_HCT", "HE_RBC", "HE_WBC", "HE_Bplt",
+    "HE_insulin", "HE_ht",
+    "HE_sbp1", "HE_sbp2", "HE_sbp3", "HE_dbp1", "HE_dbp2", "HE_dbp3",
+]
+
+V2_VARS = [
+    "homa_ir", "hscrp_mg_l", "bp_sbp_sd", "bp_dbp_sd", "waist_height_ratio",
+    "on_ras_blocker", "on_statin", "on_sglt2i", "on_glp1ra",
+    "fasting_insulin", "height_cm", "pipeline_version",
 ]
 
 UNAVAILABLE_VARS = {
@@ -523,6 +532,7 @@ def write_outputs(df: pd.DataFrame, flow: list[dict],
          "wt_tot_3yr", "wt_tot_annual", "kstrata", "psu"]
         + [c for c in SET_A_VARS if c in df.columns]
         + [c for c in SET_B_VARS if c in df.columns]
+        + [c for c in V2_VARS if c in df.columns]
     )
     final = df[keep].copy()
     final.to_parquet(PROCESSED_DIR / "knhanes_processed.parquet", index=False)
@@ -548,6 +558,7 @@ def main() -> int:
 
     print("Computing derived columns...")
     df = compute_derived(df)
+    df = apply_knhanes_v2(df)
 
     print("Applying CONSORT eligibility filters...")
     df, flow = apply_eligibility(df)

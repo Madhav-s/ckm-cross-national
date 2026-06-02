@@ -1,0 +1,43 @@
+{
+  "alpha": 0.3,
+  "thresholds": [
+    0.75,
+    0.53,
+    0.33
+  ],
+  "oof_qwk": 0.6625216372220838,
+  "features": [
+    "bun",
+    "bun_creatinine_ratio",
+    "tg_hdl_ratio",
+    "tc_hdl_ratio",
+    "ldl_hdl_ratio",
+    "non_hdl",
+    "alt",
+    "ast",
+    "hemoglobin",
+    "hematocrit",
+    "rbc",
+    "wbc",
+    "platelets",
+    "alcohol_category",
+    "pa_met_min_week",
+    "pa_category",
+    "education_2level",
+    "indfmpir",
+    "income_quintile_harmonized",
+    "homa_ir",
+    "bp_sbp_sd",
+    "bp_dbp_sd",
+    "waist_height_ratio",
+    "on_ras_blocker",
+    "on_statin",
+    "mets_component_count",
+    "mets_fasting_missing",
+    "mets_z_score",
+    "mets_z_missing"
+  ],
+  "num_class": 4,
+  "label_col": "ckm_stage_4class_ecg",
+  "note": "nested impute OOF; v7_1 only \u2014 v6.3 tuned_config unchanged"
+}

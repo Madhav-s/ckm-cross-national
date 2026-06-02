@@ -1,0 +1,9 @@
+{
+  "v7_6_ground_truth_label": "ckm_stage_4class_ecg (Option B kidney-only)",
+  "v7_6_prevent_baseline": "assign_ckm_stage (PREVENT>=20%) -> map_to_4class",
+  "v7_6_qwk_prevent_vs_optionB": "\u22481.0 on NHANES \u2014 label equivalence after 4-class merge, NOT feature circularity",
+  "features_in_model": "Set B v2 + MetS derived (no prevent_10yr_total_cvd)",
+  "v7_9_comparison": "y_true=PREVENT 4-class; y_pred=ML trained on Option B",
+  "v7_6_reported_qwk_prevent": 1.0,
+  "v7_6_reported_qwk_ml": 0.6558742777102304
+}

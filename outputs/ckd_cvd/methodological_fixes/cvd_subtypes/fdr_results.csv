@@ -1,0 +1,15 @@
+cohort,outcome,scenario,test,p_raw,q_bh,reject_at_q_0.10
+NHANES,cvd_mi,internal,auroc>0.5,0.0,0.0,True
+NHANES,cvd_stroke,internal,auroc>0.5,0.0,0.0,True
+NHANES,cvd_angina,internal,auroc>0.5,0.0,0.0,True
+NHANES,cvd_chd,internal,auroc>0.5,0.0,0.0,True
+NHANES,cvd_hf,internal,auroc>0.5,0.0,0.0,True
+KNHANES,cvd_mi,internal,auroc>0.5,0.0,0.0,True
+KNHANES,cvd_stroke,internal,auroc>0.5,0.0,0.0,True
+KNHANES,cvd_angina,internal,auroc>0.5,0.0,0.0,True
+NHANES->KNHANES,cvd_mi,transport,auroc>0.5,0.0,0.0,True
+KNHANES->NHANES,cvd_mi,transport,auroc>0.5,0.0,0.0,True
+NHANES->KNHANES,cvd_stroke,transport,auroc>0.5,0.0,0.0,True
+KNHANES->NHANES,cvd_stroke,transport,auroc>0.5,0.0,0.0,True
+NHANES->KNHANES,cvd_angina,transport,auroc>0.5,0.0,0.0,True
+KNHANES->NHANES,cvd_angina,transport,auroc>0.5,0.0,0.0,True

@@ -1,0 +1,3 @@
+pattern,n_frame,n_train,n_test
+buggy_reset_index,16224,10839,5385
+fixed_valid_mask,16224,10830,5394

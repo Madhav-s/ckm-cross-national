@@ -1,0 +1,11 @@
+cohort,subtype,is_valid,note
+NHANES,cvd_mi,True,
+NHANES,cvd_stroke,True,
+NHANES,cvd_angina,True,
+NHANES,cvd_chd,True,
+NHANES,cvd_hf,True,
+KNHANES,cvd_mi,True,
+KNHANES,cvd_stroke,True,
+KNHANES,cvd_angina,True,
+KNHANES,cvd_chd,False,Subtype not collected in KNHANES VIII
+KNHANES,cvd_hf,False,Subtype not collected in KNHANES VIII

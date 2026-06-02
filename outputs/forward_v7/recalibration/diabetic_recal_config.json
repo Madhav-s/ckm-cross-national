@@ -1,0 +1,17 @@
+{
+  "source_thresholds": [
+    0.72,
+    0.52,
+    0.31
+  ],
+  "diabetic_recal_thresholds": [
+    0.62,
+    0.43,
+    0.27
+  ],
+  "n_diabetic_test": 361,
+  "n_cal": 288,
+  "n_eval": 73,
+  "cal_fraction": 0.2,
+  "diabetic_cal_seed": 20260533
+}

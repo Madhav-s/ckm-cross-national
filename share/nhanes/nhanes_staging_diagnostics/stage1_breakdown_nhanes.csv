@@ -1,0 +1,5 @@
+dataset,stage1_reason,n,pct_of_stage1,notes
+NHANES_2017_2020,elevated_bmi_waist_only,884,54.33,
+NHANES_2017_2020,prediabetes_only,152,9.34,
+NHANES_2017_2020,both_elevated_bmi_waist_and_prediabetes,591,36.32,
+NHANES_2017_2020,other_criteria,0,0.0,Other criteria should be 0; Stage 2+ criteria supersede Stage 1.

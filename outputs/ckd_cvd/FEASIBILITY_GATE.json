@@ -1,0 +1,20 @@
+{
+  "proceed_phase_f": true,
+  "notes": [],
+  "counts": [
+    {
+      "cohort": "NHANES",
+      "n_train": 4661,
+      "n_test": 2331,
+      "stage4_train": 565,
+      "stage4_test": 281
+    },
+    {
+      "cohort": "KNHANES",
+      "n_train": 11346,
+      "n_test": 5673,
+      "stage4_train": 571,
+      "stage4_test": 279
+    }
+  ]
+}

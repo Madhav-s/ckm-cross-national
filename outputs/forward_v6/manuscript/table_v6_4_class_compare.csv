@@ -1,0 +1,8 @@
+label_scheme,cohort,evaluation,variant,qwk,qwk_ci_lower,qwk_ci_upper,within_one_accuracy,spearman_rho,source
+5class,NHANES,internal,strict,0.5407278758428592,0.507115726806264,0.5738115190337527,0.8768768768768769,0.5864299328913312,forward_v3/fix_v3_4/metrics_vs_v3_3.csv
+5class,KNHANES,internal,strict,0.6321179508925769,0.6142713535533605,0.6496786748028738,0.9208531641106998,0.6857631645885788,forward_v3/fix_v3_4/metrics_vs_v3_3.csv
+5class,KNHANES,transport,strict,0.5862168629584774,,,0.8940595804688877,0.6276783061843313,forward_v3/audit/table4_transport_v3_audited.csv
+5class,NHANES,transport,strict,0.4397666099226033,,,0.8807378807378807,0.5310759596875042,forward_v3/audit/table4_transport_v3_audited.csv
+4class,NHANES,internal,none,0.5783371184869932,0.5445792389849871,0.6094480887899506,0.9515229515229516,0.5799004474789479,forward_v6/internal/baseline_metrics.csv
+4class,KNHANES,transport_strict,none,0.6420717521869074,0.6225444659281307,0.6616993332886033,0.9376044568245124,0.6399218831645559,forward_v6/transport/strict_metrics.csv
+4class,KNHANES,transport_recalibrated,platt,0.6691407403162274,0.6268908970697716,0.7085154396578517,0.9545032497678736,0.6762662351967808,forward_v6/transport/recalibrated_metrics.csv

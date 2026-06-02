@@ -1,0 +1,6 @@
+finding
+Label-feature overlap (documented): []
+"homa_ir_missing indicator present; train missing rate=0.496, test=0.519"
+NHANES split seed reproduces frozen NPZ: True
+"Analytic N: {'NHANES': 6992, 'KNHANES': 17019}"
+cvd_harmonized_3item: MI|angina|stroke both cohorts (outcome_definitions.py)

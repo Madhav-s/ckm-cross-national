@@ -1,0 +1,7 @@
+outcome,definition,nhanes_vars,knhanes_vars
+ckd_lab,eGFR<60 OR UACR>=30 (single timepoint),"egfr_ckd_epi_2021, uacr","egfr_ckd_epi_2021, uacr"
+ckd_self_report,Physician-diagnosed kidney disease,KIQ022 (not in processed parquet),DN1_* (not harmonized)
+ckd_severe,eGFR<30; dialysis N/A KNHANES,egfr_ckd_epi_2021,egfr_ckd_epi_2021
+cvd,OR self-reported MI/angina/stroke/CHD/HF,5 self_report flags,"MI, angina, stroke only"
+cvd_med_augmented,CVD OR on_antihypertensive OR on_lipid_lowering,self-report + BPQ lipid/htn meds,self-report + DI1_2/DI2_2
+stage4_ckm,ckm_stage==4,ckm_stage,ckm_stage

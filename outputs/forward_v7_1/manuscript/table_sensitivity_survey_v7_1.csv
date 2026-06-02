@@ -1,0 +1,9 @@
+analysis,value,note,held_out_psu,n_train,n_eval,alpha,thresholds,oof_qwk_nested,qwk
+nested_impute_oof_qwk,0.6625216372220838,fold-wise imputer refit,,,,,,,
+leaked_impute_oof_qwk,0.6602648782305321,v6.3 pattern (full-train imputer),,,,,,,
+test_qwk_delta_nested_vs_frozen,0.002175703952681518,frozen_v6_3,,,,,,,
+,,,1,3635.0,3357.0,1.0,"[0.62, 0.54, 0.25]",0.6552612138922989,0.642849657721984
+,,,2,3500.0,3492.0,0.7,"[0.73, 0.53, 0.38]",0.656639992032034,0.6444815617707333
+,,,3,6849.0,143.0,0.3,"[0.68, 0.59, 0.27]",0.6637994677612944,0.673259167696745
+,,,mean,,,,,,0.6535301290631541
+,,,sd,,,,,,0.0171053208610763

@@ -1,0 +1,32 @@
+{
+  "step": "fix4_sensitivity",
+  "timestamp": "20260531T041945Z",
+  "table": [
+    {
+      "model": "xgboost",
+      "feature_set": "harmonized",
+      "n_features": 33,
+      "QWK": 0.4731997674939058,
+      "AUROC_ckd": 0.7415981668276237,
+      "AUPRC_ckd": 0.5626966568452814,
+      "cal_slope": 0.9192859710426351,
+      "cal_intercept": -0.10591059435458364,
+      "AUROC_cvd": 0.8061474527367469,
+      "AUPRC_cvd": 0.28573216224624526
+    },
+    {
+      "model": "xgboost",
+      "feature_set": "native",
+      "n_features": 35,
+      "QWK": 0.4746672825658701,
+      "AUROC_ckd": 0.7440323833971783,
+      "AUPRC_ckd": 0.5649808395525354,
+      "cal_slope": 0.9253396116270711,
+      "cal_intercept": -0.09590049034843033,
+      "AUROC_cvd": 0.806530726497567,
+      "AUPRC_cvd": 0.2850618143631635
+    }
+  ],
+  "tax": 0.0014675150719642982,
+  "figure": "C:\\Users\\singhm\\ckm-cross-national\\outputs\\forward_v3\\figures\\qwk_harmonized_vs_native_nhanes.png"
+}

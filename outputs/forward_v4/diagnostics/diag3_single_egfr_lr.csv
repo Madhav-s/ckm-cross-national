@@ -1,0 +1,2 @@
+single_feature,auroc_test,f1_at_0.5,f1_at_oof,oof_threshold
+egfr_ckd_epi_2021,0.5932849025974026,,0.2762836185819071,0.16545

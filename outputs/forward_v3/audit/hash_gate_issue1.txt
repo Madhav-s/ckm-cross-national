@@ -1,0 +1,2 @@
+step=issue1
+frozen_outputs=PASS

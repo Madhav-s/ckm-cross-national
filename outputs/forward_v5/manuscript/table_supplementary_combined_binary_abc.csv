@@ -1,0 +1,4 @@
+model,outcome,clinical_utility_note,prevalence,auroc,auprc,f1
+A,lab_suggestive_ckd,Composite lab_suggestive_ckd = eGFR<60 OR UACR>=30; eGFR/UACR excluded from features. AUROC ceiling ~0.73 -> F1 ceiling ~0.50-0.52 at F1-optimal threshold.,0.181038181038181,0.7306981894195368,0.3973529937158536,
+B,albuminuria_uacr30,"Albuminuria UACR>=30; low prevalence (~13%) and weak eGFR-albuminuria coupling in general population -> F1 ceiling ~0.32 (biological, not pipeline bug).",0.1334488734835355,0.6847305194805196,0.3070838204148381,0.3237250554323725
+C,cardio_metabolic_disease,Cardio-metabolic disease = harmonized 3-item CVD OR self-report diabetes (DIQ010/DE1_dg); features include Set B v2 + eGFR + UACR as risk factors.,0.2157872157872158,0.8522769292342227,0.6413171853789384,0.6179337231968811

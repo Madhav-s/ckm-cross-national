@@ -1,0 +1,51 @@
+cohort,section,variable,level,value
+nhanes,sample,n_analytic,,6992
+nhanes,sample,weighted_n,,205100781
+nhanes,demographic,age,"median [Q1, Q3]","48.00 [34.00, 62.00]"
+nhanes,demographic,bmi,"median [Q1, Q3]","28.60 [24.80, 33.50]"
+nhanes,demographic,sbp_mean,"median [Q1, Q3]","120.00 [110.00, 130.50]"
+nhanes,demographic,fasting_glucose,"median [Q1, Q3]","102.00 [96.00, 111.00]"
+nhanes,demographic,total_cholesterol,"median [Q1, Q3]","184.00 [159.00, 213.00]"
+nhanes,demographic,egfr_ckd_epi_2021,"median [Q1, Q3]","98.15 [82.98, 111.31]"
+nhanes,demographic,sex,0,3512 (50.6%)
+nhanes,demographic,sex,1,3480 (49.4%)
+nhanes,demographic,smoking_current,0.0,5710 (83.1%)
+nhanes,demographic,smoking_current,1.0,1278 (16.8%)
+nhanes,demographic,has_diabetes,0,5540 (84.4%)
+nhanes,demographic,has_diabetes,1,1452 (15.6%)
+nhanes,demographic,has_hypertension,0,2876 (47.7%)
+nhanes,demographic,has_hypertension,1,4116 (52.3%)
+nhanes,outcome,CKD-lab,n_events,1269
+nhanes,outcome,CKD-lab,unweighted_prevalence_pct,18.15
+nhanes,outcome,CKD-lab,weighted_prevalence_pct,13.86
+nhanes,outcome,CVD,n_events,846
+nhanes,outcome,CVD,unweighted_prevalence_pct,12.10
+nhanes,outcome,CVD,weighted_prevalence_pct,9.87
+nhanes,outcome,Stage4_CKM,n_events,846
+nhanes,outcome,Stage4_CKM,unweighted_prevalence_pct,12.10
+nhanes,outcome,Stage4_CKM,weighted_prevalence_pct,9.87
+knhanes,sample,n_analytic,,17019
+knhanes,sample,weighted_n,,41240624
+knhanes,demographic,age,"median [Q1, Q3]","48.00 [35.00, 61.00]"
+knhanes,demographic,bmi,"median [Q1, Q3]","23.84 [21.56, 26.31]"
+knhanes,demographic,sbp_mean,"median [Q1, Q3]","117.00 [107.00, 128.00]"
+knhanes,demographic,fasting_glucose,"median [Q1, Q3]","96.00 [90.00, 105.00]"
+knhanes,demographic,total_cholesterol,"median [Q1, Q3]","190.00 [166.00, 216.00]"
+knhanes,demographic,egfr_ckd_epi_2021,"median [Q1, Q3]","102.53 [92.03, 112.87]"
+knhanes,demographic,sex,0,9435 (49.9%)
+knhanes,demographic,sex,1,7584 (50.1%)
+knhanes,demographic,smoking_current,0.0,14031 (80.0%)
+knhanes,demographic,smoking_current,1.0,2825 (19.2%)
+knhanes,demographic,has_diabetes,0,14216 (86.2%)
+knhanes,demographic,has_diabetes,1,2803 (13.8%)
+knhanes,demographic,has_hypertension,0,8157 (51.8%)
+knhanes,demographic,has_hypertension,1,8862 (48.2%)
+knhanes,outcome,CKD-lab,n_events,1723
+knhanes,outcome,CKD-lab,unweighted_prevalence_pct,10.12
+knhanes,outcome,CKD-lab,weighted_prevalence_pct,8.34
+knhanes,outcome,CVD,n_events,850
+knhanes,outcome,CVD,unweighted_prevalence_pct,4.99
+knhanes,outcome,CVD,weighted_prevalence_pct,3.80
+knhanes,outcome,Stage4_CKM,n_events,850
+knhanes,outcome,Stage4_CKM,unweighted_prevalence_pct,4.99
+knhanes,outcome,Stage4_CKM,weighted_prevalence_pct,3.80

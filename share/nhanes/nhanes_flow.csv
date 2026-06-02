@@ -1,0 +1,6 @@
+step,n_after,n_dropped_at_step
+0. all NHANES participants,15560,0
+1. age >= 20,9232,6328
+2. not pregnant (RIDEXPRG != 1),9145,87
+3. not on dialysis (KIQ025 != 1),9106,39
+4. all 5 staging domains non-missing,6992,2114

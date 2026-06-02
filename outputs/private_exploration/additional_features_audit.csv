@@ -1,0 +1,6 @@
+feature,nhanes_source,knhanes_source,harmonized_column,nhanes_missing_pct,knhanes_missing_pct,in_inventory,eligible_for_addition
+hs_crp,P_HSCRP (not downloaded),No analogue,NA,,,False,False
+insulin_lab,Lab insulin not in pipeline,HE_insulin,insulin,100.0,100.0,False,False
+family_history_cvd,MCQ300A,HE_fh / IHD FH vars,family_history_cvd,100.0,100.0,False,False
+cystatin_c,Not acquired,Not acquired,NA,,,False,False
+apob,Not acquired,Not acquired,NA,,,False,False

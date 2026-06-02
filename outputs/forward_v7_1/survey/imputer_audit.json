@@ -1,0 +1,37 @@
+{
+  "leakage_confirmed": true,
+  "leakage_description": "FeaturePreparer fit once on full train before OOF in v6.3; nested impute refits inside each CV fold",
+  "frozen_config": {
+    "alpha": 0.5,
+    "thresholds": [
+      0.72,
+      0.52,
+      0.31
+    ],
+    "oof_qwk": 0.6602648782305321
+  },
+  "leaked_oof_tune": {
+    "alpha": 0.5,
+    "thresholds": [
+      0.72,
+      0.52,
+      0.31
+    ],
+    "oof_qwk": 0.6602648782305321
+  },
+  "nested_oof_tune": {
+    "alpha": 0.3,
+    "thresholds": [
+      0.75,
+      0.53,
+      0.33
+    ],
+    "oof_qwk": 0.6625216372220838
+  },
+  "test_qwk_baseline_frozen_config": 0.6558742777102304,
+  "test_qwk_nested_config": 0.658049981662912,
+  "test_qwk_delta": 0.002175703952681518,
+  "primary_config": "frozen_v6_3",
+  "primary_test_qwk": 0.6558742777102304,
+  "v6_3_baseline_qwk": 0.656
+}

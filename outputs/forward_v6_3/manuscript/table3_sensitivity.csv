@@ -1,0 +1,6 @@
+analysis,description,qwk,within_one_accuracy,recall_stage3,delta_qwk_vs_primary
+ckm_stage_4class_ecg,"primary (kidney Option B, UACR>=30 for A2)",0.6558742777102304,0.9703989703989704,,0.0
+ckm_stage_4class_severe_alb,sensitivity (very-high CKD requires UACR>=300),0.6558742777102304,0.9703989703989704,0.4078014184397163,0.0
+ecg_augmented_stage3,SKIPPED — NHANES 2017–2020 ECG unavailable; label identical to kidney-only,0.656,0.97,0.408,0.0
+no_mets_derived_v62_reference,v6.2 reference (re-tuned thresholds per ablation),0.5429149279332326,0.942084942084942,0.4078014184397163,
+no_socioeconomic_v62_reference,v6.2 reference (re-tuned thresholds per ablation),0.6383456056896568,0.9648219648219648,0.3652482269503546,

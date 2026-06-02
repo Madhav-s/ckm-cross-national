@@ -1,0 +1,71 @@
+{
+  "step": "fix1_native_vs_harmonized",
+  "timestamp": "20260531T041835Z",
+  "rows": [
+    {
+      "cohort": "NHANES",
+      "model_class": "harmonized",
+      "n_features": 33,
+      "n_features_base": 25,
+      "AUROC_ckd": 0.7336525165156815,
+      "AUROC_cvd": 0.735364540717454,
+      "AUPRC_ckd": 0.39458759394456855,
+      "AUPRC_cvd": 0.22467488839384625,
+      "QWK": 0.4731997674939058,
+      "MAE_stage": 0.5864435864435864,
+      "plus_minus_1_acc": 0.8421278421278421,
+      "brier_ckd": 0.13105156968247744,
+      "cal_slope": 0.8856400085036745,
+      "cal_intercept": -0.20497556176128465
+    },
+    {
+      "cohort": "NHANES",
+      "model_class": "native",
+      "n_features": 35,
+      "n_features_base": 27,
+      "AUROC_ckd": 0.7349211393275554,
+      "AUROC_cvd": 0.7407734378364412,
+      "AUPRC_ckd": 0.3994371439697263,
+      "AUPRC_cvd": 0.23304953288420444,
+      "QWK": 0.4746672825658701,
+      "MAE_stage": 0.5868725868725869,
+      "plus_minus_1_acc": 0.8438438438438438,
+      "brier_ckd": 0.13073775934345394,
+      "cal_slope": 0.9041549464033052,
+      "cal_intercept": -0.1653627760040346
+    },
+    {
+      "cohort": "KNHANES",
+      "model_class": "harmonized",
+      "n_features": 29,
+      "n_features_base": 25,
+      "AUROC_ckd": 0.7354364786884067,
+      "AUROC_cvd": 0.7917331532677317,
+      "AUPRC_ckd": 0.27702529587016816,
+      "AUPRC_cvd": 0.1853171826309037,
+      "QWK": 0.584304004406891,
+      "MAE_stage": 0.4461484223514895,
+      "plus_minus_1_acc": 0.8998766084963864,
+      "brier_ckd": 0.08860057776084124,
+      "cal_slope": 0.8595391670384007,
+      "cal_intercept": -0.23820147925520507
+    },
+    {
+      "cohort": "KNHANES",
+      "model_class": "native",
+      "n_features": 29,
+      "n_features_base": 25,
+      "AUROC_ckd": 0.7354364786884067,
+      "AUROC_cvd": 0.7917331532677317,
+      "AUPRC_ckd": 0.27702529587016816,
+      "AUPRC_cvd": 0.1853171826309037,
+      "QWK": 0.584304004406891,
+      "MAE_stage": 0.4461484223514895,
+      "plus_minus_1_acc": 0.8998766084963864,
+      "brier_ckd": 0.08860057776084124,
+      "cal_slope": 0.8595391670384007,
+      "cal_intercept": -0.23820147925520507
+    }
+  ],
+  "hash_pass": true
+}

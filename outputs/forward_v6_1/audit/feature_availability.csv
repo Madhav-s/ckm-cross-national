@@ -1,0 +1,27 @@
+cohort,spec_name,v6_column,present,pct_missing,notes
+NHANES,waist_cm,waist,True,1.9164759725400458,
+NHANES,systolic_bp,sbp_mean,True,0.0,
+NHANES,diastolic_bp,dbp_mean,True,0.0,
+NHANES,hdl_cholesterol,hdl,True,0.0,
+NHANES,triglycerides,triglycerides,True,50.32894736842105,
+NHANES,total_cholesterol,total_cholesterol,True,0.0,
+NHANES,fasting_glucose,fasting_glucose,True,50.32894736842105,
+NHANES,sex,sex,True,0.0,
+NHANES,antihypertensive,on_antihypertensive,True,3.4610983981693364,prefer over on_ras_blocker (39% NHANES miss)
+NHANES,education,education_2level,True,0.07151029748283752,already harmonized in Set B
+NHANES,income_pir,indfmpir,True,12.528604118993137,
+NHANES,income_quintile,income_quintile_harmonized,True,12.528604118993137,
+NHANES,food_security,(absent),False,,absent in processed export
+KNHANES,waist_cm,waist,True,0.12926728949997063,
+KNHANES,systolic_bp,sbp_mean,True,0.0,
+KNHANES,diastolic_bp,dbp_mean,True,0.0,
+KNHANES,hdl_cholesterol,hdl,True,0.0,
+KNHANES,triglycerides,triglycerides,True,0.0,
+KNHANES,total_cholesterol,total_cholesterol,True,0.0,
+KNHANES,fasting_glucose,fasting_glucose,True,0.0,
+KNHANES,sex,sex,True,0.0,
+KNHANES,antihypertensive,on_antihypertensive,True,0.029378929431811505,prefer over on_ras_blocker (39% NHANES miss)
+KNHANES,education,education_2level,True,6.1695751806804155,already harmonized in Set B
+KNHANES,income_pir,indfmpir,True,0.487690228568071,
+KNHANES,income_quintile,income_quintile_harmonized,True,0.487690228568071,
+KNHANES,food_security,(absent),False,,absent in processed export

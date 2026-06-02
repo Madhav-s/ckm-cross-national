@@ -1,0 +1,16 @@
+{
+  "nhanes_local_xpt_count": 23,
+  "nhanes_ecg_candidates_present": [],
+  "nhanes_manifest_ecg_files": [],
+  "nhanes_processed_ecg_columns": [],
+  "knhanes_processed_ecg_columns": [],
+  "knhanes_ec_prefix_variable_count": 36,
+  "minnesota_components_sought": [
+    "pathologic_q_waves_mc_1_1_1_2",
+    "lvh_voltage_mc_3_1_3_3",
+    "st_t_abnormalities_mc_4_1_4_2_5_1_5_2",
+    "bundle_branch_blocks_mc_7_1_7_2_7_4"
+  ],
+  "nhanes_gate_ok": false,
+  "skip_ecg_label_augmentation": true
+}

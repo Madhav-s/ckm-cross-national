@@ -1,0 +1,2 @@
+experiment,train_n,test_n_original,test_n_reduced,n_tn_removed,test_prevalence_original,test_prevalence_reduced,threshold_fixed_primary,auroc,f1,sensitivity,specificity,ppv,npv,tp,fp,tn,fn
+exp3_test_set_reduction,,2331,1387,944,0.18961818961818963,0.3186733958183129,0.6000000000000002,0.7922933275874454,0.5963302752293579,0.5882352941176471,0.8201058201058201,0.6046511627906976,0.8098223615464994,260.0,170.0,775.0,182.0

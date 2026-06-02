@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "01_nhanes_acquisition"))
 sys.path.insert(0, str(ROOT / "scripts" / "03_harmonization"))
 
-from nhanes_files import NHANES_FILES  # noqa: E402
+from nhanes_files import NHANES_FILES, OPTIONAL_V2_FILES  # noqa: E402
 from derived_variables import (  # noqa: E402
     martin_hopkins_ldl,
     ckd_epi_2021_egfr,
@@ -51,6 +51,7 @@ from recoding import (  # noqa: E402
     income_quintile_harmonized,
     is_asian_nhanes,
 )
+from harmonize_v2_extras import apply_nhanes_v2  # noqa: E402
 
 
 RAW_DIR = ROOT / "data" / "raw" / "nhanes"
@@ -84,6 +85,12 @@ SET_A_VARS = [
     "ckm_stage", "ckm_stage_sensitivity_prevent10",
 ]
 
+V2_VARS = [
+    "homa_ir", "hscrp_mg_l", "bp_sbp_sd", "bp_dbp_sd", "waist_height_ratio",
+    "on_ras_blocker", "on_statin", "on_sglt2i", "on_glp1ra",
+    "fasting_insulin", "height_cm", "lux_cap", "lux_kpa", "pipeline_version",
+]
+
 SET_B_VARS = [
     "bun", "bun_creatinine_ratio",
     "tg_hdl_ratio", "tc_hdl_ratio", "ldl_hdl_ratio", "non_hdl",
@@ -112,13 +119,45 @@ RANGE_CHECKS = {
 # Loading + merging
 # ===========================================================================
 
+# Some P_ files use non-UTF-8 variable labels (e.g. P_INS μU/mL).
+XPT_ENCODING: dict[str, str] = {"P_INS": "cp1252"}
+# Prescription file is one-to-many per SEQN — never merged in load_nhanes().
+RX_MERGE_SKIP = frozenset({"P_RXQ_RX"})
+
+
+def _read_xpt(path: Path, *, usecols: list[str] | None = None) -> pd.DataFrame:
+    enc = XPT_ENCODING.get(path.stem)
+    kwargs: dict = {}
+    if enc:
+        kwargs["encoding"] = enc
+    if usecols:
+        kwargs["usecols"] = usecols
+    df, _ = pyreadstat.read_xport(str(path), **kwargs)
+    return df
+
+
 def load_nhanes() -> tuple[pd.DataFrame, list[dict]]:
     """Load all NHANES files, return merged frame + per-file load report."""
     frames: dict[str, pd.DataFrame] = {}
     load_report: list[dict] = []
     for name, expected in NHANES_FILES.items():
+        if name in RX_MERGE_SKIP:
+            continue
         path = RAW_DIR / f"{name}.XPT"
-        df, _ = pyreadstat.read_xport(path)
+        if name in OPTIONAL_V2_FILES and not path.exists():
+            for col in expected:
+                if col != "SEQN":
+                    load_report.append(
+                        {
+                            "dataset": "NHANES_2017_2020",
+                            "file": name,
+                            "expected_code": col,
+                            "actually_present": False,
+                            "notes": "Optional v2 file not downloaded",
+                        }
+                    )
+            continue
+        df = _read_xpt(path, usecols=[c for c in expected if c != "SEQN"] + ["SEQN"])
         actual = set(df.columns)
         # Keep only expected vars that are actually present
         keep = [c for c in expected if c in actual]
@@ -148,6 +187,15 @@ def load_nhanes() -> tuple[pd.DataFrame, list[dict]]:
             frame = frame.drop(columns=dupe_cols)
         base = base.merge(frame, on="SEQN", how="left", validate="one_to_one")
     return base, load_report
+
+
+def load_rxq_rx() -> pd.DataFrame | None:
+    """Load prescription rows (one-to-many per SEQN) for medication class aggregation."""
+    path = RAW_DIR / "P_RXQ_RX.XPT"
+    if not path.exists():
+        return None
+    expected = NHANES_FILES.get("P_RXQ_RX", ["SEQN", "RXDUSE", "RXDDRUG", "RXDDRGID"])
+    return _read_xpt(path, usecols=[c for c in expected if c != "SEQN"] + ["SEQN"])
 
 
 # ===========================================================================
@@ -937,6 +985,7 @@ def write_outputs(df: pd.DataFrame, flow: list[dict],
         ["SEQN", "WTMECPRP", "WTINTPRP", "SDMVSTRA", "SDMVPSU"]
         + [c for c in SET_A_VARS if c in df.columns]
         + [c for c in SET_B_VARS if c in df.columns]
+        + [c for c in V2_VARS if c in df.columns]
     )
     final = df[keep].copy()
     final.to_parquet(PROCESSED_DIR / "nhanes_processed.parquet", index=False)
@@ -1027,6 +1076,8 @@ def main() -> int:
 
     print("Computing derived columns...")
     df = compute_derived(df)
+    rx_df = load_rxq_rx()
+    df = apply_nhanes_v2(df, rx_df=rx_df)
 
     print("Applying CONSORT eligibility filters...")
     df, flow = apply_eligibility(df)

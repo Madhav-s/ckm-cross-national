@@ -16,6 +16,7 @@ import pytest
 from derived_variables import (
     ADJ_FACTOR_180,
     assign_ckm_stage,
+    assign_ckm_stage_option_b,
     ckd_epi_2021_egfr,
     kdigo_albuminuria_category,
     kdigo_category,
@@ -317,9 +318,38 @@ def test_ckm_stage4_supersedes_stage3():
     assert assign_ckm_stage(**_base(has_stroke=True, prevent_10yr_risk=50)) == 4
 
 
+def test_ckm_stage_option_b_prevent_not_stage3():
+    assert assign_ckm_stage_option_b(**_base(prevent_10yr_risk=25)) != 3
+    assert assign_ckm_stage_option_b(**_base(prevent_10yr_risk=25)) == 0
+
+
+def test_ckm_stage_option_b_very_high_kdigo_stage3():
+    assert assign_ckm_stage_option_b(**_base(egfr=12, uacr=10)) == 3
+
+
+def test_ckm_stage_option_b_a3_alone_not_stage3():
+    """A3 with preserved eGFR (G1) is high risk, not very high — not Stage 3 under B."""
+    assert assign_ckm_stage(**_base(uacr=500)) == 3
+    assert assign_ckm_stage_option_b(**_base(egfr=90, uacr=500)) != 3
+
+
 def test_ckm_stage_returns_none_on_missing_sex():
     assert assign_ckm_stage(**_base(sex=None)) is None
 
 
 def test_ckm_stage_returns_none_on_missing_is_asian():
     assert assign_ckm_stage(**_base(is_asian=None)) is None
+
+
+def test_homa_ir_formula():
+    from derived_variables import homa_ir
+
+    assert abs(homa_ir(10.0, 100.0) - (10 * 100 / 405)) < 1e-6
+
+
+def test_bp_variability():
+    from derived_variables import bp_variability
+
+    sd, rng = bp_variability([120.0, 130.0, 125.0])
+    assert sd > 0
+    assert rng == 10.0

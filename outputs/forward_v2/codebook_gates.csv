@@ -1,0 +1,8 @@
+feature,nhanes_file,nhanes_var,nhanes_gate,knhanes_var,knhanes_gate,cross_national_eligible
+hscrp_mg_l,P_HSCRP,LBXHSCRP,PASS,HE_hsCRP,FAIL,False
+fasting_insulin,P_INS,LBXIN,PASS,HE_insulin,PASS,True
+homa_ir,P_INS+P_GLU,derived,PASS,HE_insulin+HE_glu,PASS,True
+med_classes,P_RXQ_RX,RXDDRUG,PASS,DI1_2/DI2_2 proxy,PROXY,True
+bp_variability,P_BPXO,BPXOSY1-3,CHECK_MANUAL,HE_sbp1-3,FAIL,False
+p_lux,P_LUX,LUXCAPM,FAIL,N/A NHANES-only,NHANES_ONLY,False
+cystatin_c,,1999-2004 only,N/A,absent KNHANES,NHANES_ONLY,False

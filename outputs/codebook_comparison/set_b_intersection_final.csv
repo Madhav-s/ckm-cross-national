@@ -18,6 +18,10 @@ pa_category,True,derived,derived,AHA inactive/meets/exceeds derived from MET-min
 education_2level,True,DMDEDUC2,edu,Harmonized 2-level <=HS / college_plus
 indfmpir,True,INDFMPIR,incm5,NHANES poverty income ratio + KNHANES household income quintile
 income_quintile_harmonized,True,derived,derived,Population-weighted quintiles within each dataset
+uric_acid,True,LBXSUA,HE_Uacid,Serum uric acid (mg/dL); added in Block C1.
+mcv,True,LBXMCVSI,HE_MCV,Mean corpuscular volume (fL); added in Block C1.
+mch,True,LBXMCHSI,HE_MCH,Mean cell hemoglobin (pg); added in Block C1. NHANES LBXMCHSI is the pg value (not LBXMC); see data dictionary.
+mchc,True,LBXMC,HE_MCHC,Mean cell hemoglobin concentration (g/dL); added in Block C1. NHANES LBXMC carries the g/dL value (not LBXMCHSI).
 alp,False,LBXSAPSI,(absent),No alkaline phosphatase variable found in KNHANES VIII public SPSS labels (HE_ALP / HE_AlkP confirmed absent)
 ggt,False,LBXSGTSI,(absent),No gamma-glutamyl transferase variable found in KNHANES VIII public SPSS labels
 total_bilirubin,False,LBXSTB,(absent),No total bilirubin variable found in KNHANES VIII (only urine bilirubin HE_Ubil)

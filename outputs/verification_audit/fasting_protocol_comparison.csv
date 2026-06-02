@@ -1,0 +1,3 @@
+dataset,fasting_variable_used,n_with_fasting_data,n_fasting_8h_plus,percent_compliant,n_stage2_hypertg,n_stage2_hypertg_fasting_8h_plus,percent_stage2_compliant,fasting_hours_min,fasting_hours_p10,fasting_hours_p25,fasting_hours_median,fasting_hours_p75,fasting_hours_p90,fasting_hours_max
+NHANES_2017_2020,PHAFSTHR,3473,3349,96.43,643,626,97.36,0.0,9.0,10.0,12.0,13.0,14.0,30.0
+KNHANES_2019_2021,HE_fst,17017,16524,97.1,4887,4728,96.75,0.0,11.0,12.0,13.0,15.0,16.0,38.0

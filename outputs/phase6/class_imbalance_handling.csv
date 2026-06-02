@@ -1,0 +1,10 @@
+model,unweighted_strategy
+logistic_regression,class_weight='balanced' (unweighted spec)
+random_forest,class_weight='balanced'
+xgboost,scale_pos_weight from tuning
+lightgbm,is_unbalance=True
+catboost,auto_class_weights='Balanced'
+svm_rbf,class_weight='balanced'
+neural_network_shallow,Unweighted BCE (primary); balanced per-sample BCE in sensitivity
+neural_network_deep,Unweighted BCE (primary); balanced per-sample BCE in sensitivity
+ft_transformer,Unweighted BCE (primary); balanced per-sample BCE in sensitivity

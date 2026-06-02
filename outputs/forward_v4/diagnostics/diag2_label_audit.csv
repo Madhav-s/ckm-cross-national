@@ -1,0 +1,2 @@
+n_adults_valid_uacr,prevalence_uacr30,label_matches_recompute,uacr_units,URDACT_in_export,test_n,test_positives,test_prevalence,metrics_csv_test_n,pct_albuminuria_with_egfr_lt60,pct_albuminuria_with_egfr_gte60
+6928,0.13221709006928406,True,mg/g (harmonized urine_albumin mg/L / urine_creatinine mg/dL * 100),False,2308,308,0.13344887348353554,2308,0.20851528384279475,0.7914847161572053

@@ -1,0 +1,8 @@
+analysis,cohort,outcome_definition,n_test,n_events,prevalence_unweighted_pct,prevalence_weighted_pct,lr_auroc_existing_preds,notes
+internal_test,nhanes,cvd_5conditions,2331,281,12.054912054912055,9.855073458756266,0.8241333217602639,Same NHANES CVD LR predictions; outcome label only changes
+internal_test,nhanes,cvd_3conditions_MI_angina_stroke,2331,218,9.352209352209352,7.614795485814834,0.8106457621452173,Same NHANES CVD LR predictions; outcome label only changes
+internal_test,knhanes,cvd_3conditions_MI_angina_stroke,5673,279,4.918032786885246,3.656684522563864,0.8457950756382706,KNHANES primary CVD definition (3 conditions)
+transport_nhanes_to_knhanes,knhanes_test,cvd_3conditions_MI_angina_stroke,5673,279,4.918032786885246,3.656684522563864,0.8285816046769077,NHANES-trained LR; KNHANES test; 3-condition outcome
+transport_nhanes_to_knhanes,knhanes_test,cvd_5conditions_if_applied,5673,279,4.918032786885246,3.656684522563864,0.8285816046769077,Same preds; KNHANES has no CHD/HF so equals 3-condition
+transport_knhanes_to_nhanes,nhanes_test,cvd_5conditions,2331,281,12.054912054912055,9.855073458756266,0.7966478604287823,KNHANES-trained LR; NHANES test
+transport_knhanes_to_nhanes,nhanes_test,cvd_3conditions_MI_angina_stroke,2331,218,9.352209352209352,7.614795485814834,0.7867417515858578,KNHANES-trained LR; NHANES test

@@ -1,0 +1,2 @@
+qwk,mae,exact_accuracy,within_one_accuracy,spearman_rho,kendall_tau_b,cohort,model_class,model,objective,n_features,n_train,n_test,v2_baseline_qwk
+0.4731997674939058,0.5864435864435864,0.586014586014586,0.8421278421278421,0.5172726835373994,0.4740056473791042,NHANES,harmonized,xgboost,multi:softprob,25,4661,2331,0.4731997674939058

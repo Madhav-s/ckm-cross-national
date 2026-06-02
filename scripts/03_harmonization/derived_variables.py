@@ -199,6 +199,64 @@ def ckd_epi_2021_egfr(scr: float, age: float, sex: int) -> float:
     )
 
 
+def ckd_epi_2009_egfr(
+    scr: float, age: float, sex: int, *, black: bool = False
+) -> float:
+    """eGFR (mL/min/1.73 m²) via CKD-EPI 2009 creatinine equation (Levey et al.).
+
+    Uses the 2009 coefficients with optional African-American multiplier (1.159).
+    KNHANES rows pass black=False (no RIDRETH3 analogue).
+    """
+    if _is_missing(scr) or _is_missing(age) or _is_missing(sex):
+        return float("nan")
+    scr = float(scr)
+    age = float(age)
+    try:
+        sex_i = int(sex)
+    except (TypeError, ValueError):
+        return float("nan")
+    if scr <= 0 or age < 0 or age > 120 or sex_i not in (0, 1):
+        return float("nan")
+    if sex_i == 0:
+        kappa, alpha, base = 0.7, -0.329, 144.0
+    else:
+        kappa, alpha, base = 0.9, -0.411, 141.0
+    ratio = scr / kappa
+    egfr = (
+        base
+        * (min(ratio, 1.0) ** alpha)
+        * (max(ratio, 1.0) ** -1.209)
+        * (0.993 ** age)
+    )
+    if sex_i == 0:
+        egfr *= 1.018
+    if black:
+        egfr *= 1.159
+    return float(egfr)
+
+
+def mdrd_egfr(
+    scr: float, age: float, sex: int, *, black: bool = False
+) -> float:
+    """4-variable MDRD eGFR (IDMS-traceable coefficients), mL/min/1.73 m²."""
+    if _is_missing(scr) or _is_missing(age) or _is_missing(sex):
+        return float("nan")
+    scr = float(scr)
+    age = float(age)
+    try:
+        sex_i = int(sex)
+    except (TypeError, ValueError):
+        return float("nan")
+    if scr <= 0 or age < 0 or age > 120 or sex_i not in (0, 1):
+        return float("nan")
+    egfr = 175.0 * (scr ** -1.154) * (age ** -0.203)
+    if sex_i == 0:
+        egfr *= 0.742
+    if black:
+        egfr *= 1.212
+    return float(egfr)
+
+
 # ===========================================================================
 # 3. AHA PREVENT 10-year total CVD (Khan et al. Circulation 2024, base model)
 # ===========================================================================
@@ -579,3 +637,99 @@ def assign_ckm_stage(
 
     # ---- Stage 0 ----------------------------------------------------------
     return 0
+
+
+def assign_ckm_stage_option_b(
+    *,
+    sex: int,
+    is_asian: bool,
+    bmi: Optional[float] = None,
+    waist: Optional[float] = None,
+    hba1c: Optional[float] = None,
+    fasting_glucose: Optional[float] = None,
+    triglycerides: Optional[float] = None,
+    has_diabetes: Optional[bool] = None,
+    has_hypertension: Optional[bool] = None,
+    egfr: Optional[float] = None,
+    uacr: Optional[float] = None,
+    has_mi: Optional[bool] = None,
+    has_angina: Optional[bool] = None,
+    has_stroke: Optional[bool] = None,
+    has_chd: Optional[bool] = None,
+    has_hf: Optional[bool] = None,
+    prevent_10yr_risk: Optional[float] = None,
+) -> Optional[int]:
+    """CKM stage 0-4: Option B cross-national label (KDIGO very-high Stage 3 only).
+
+    PREVENT >= 20% and standalone A3 albuminuria do NOT assign Stage 3.
+    `prevent_10yr_risk` is accepted for API parity but not used for staging.
+    """
+    if _is_missing(sex):
+        return None
+    try:
+        sex_i = int(sex)
+    except (TypeError, ValueError):
+        return None
+    if sex_i not in (0, 1):
+        return None
+    if _is_missing(is_asian):
+        return None
+    is_asian = bool(is_asian)
+
+    if any(_flag_true(x) for x in (has_mi, has_angina, has_stroke, has_chd, has_hf)):
+        return 4
+
+    kdigo = kdigo_category(egfr, uacr)
+    if kdigo == "very high":
+        return 3
+
+    has_dm = _flag_true(has_diabetes)
+    has_htn = _flag_true(has_hypertension)
+    has_hypertg = _has_hypertriglyceridemia(triglycerides)
+    has_mod_high_ckd = kdigo in ("moderate", "high")
+    if has_dm or has_htn or has_hypertg or has_mod_high_ckd:
+        return 2
+
+    if _has_excess_adiposity(bmi, waist, sex_i, is_asian):
+        return 1
+    if _has_prediabetes(hba1c, fasting_glucose):
+        return 1
+
+    return 0
+
+
+# ===========================================================================
+# Forward v2 derived features
+# ===========================================================================
+
+
+def homa_ir(insulin_uU_mL: Optional[float], glucose_mg_dL: Optional[float]) -> float:
+    """HOMA-IR = insulin (uU/mL) * glucose (mg/dL) / 405."""
+    if _is_missing(insulin_uU_mL) or _is_missing(glucose_mg_dL):
+        return float("nan")
+    ins = float(insulin_uU_mL)
+    glu = float(glucose_mg_dL)
+    if ins <= 0 or glu <= 0:
+        return float("nan")
+    return ins * glu / 405.0
+
+
+def bp_variability(readings: list[Optional[float]]) -> tuple[float, float]:
+    """Return (sd, range) over valid non-zero oscillometric readings."""
+    vals = [float(v) for v in readings if not _is_missing(v) and float(v) > 0]
+    if len(vals) < 2:
+        return float("nan"), float("nan")
+    import statistics
+
+    sd = float(statistics.pstdev(vals))
+    return sd, float(max(vals) - min(vals))
+
+
+def waist_height_ratio(waist_cm: Optional[float], height_cm: Optional[float]) -> float:
+    if _is_missing(waist_cm) or _is_missing(height_cm):
+        return float("nan")
+    h = float(height_cm)
+    w = float(waist_cm)
+    if h <= 0:
+        return float("nan")
+    return w / h

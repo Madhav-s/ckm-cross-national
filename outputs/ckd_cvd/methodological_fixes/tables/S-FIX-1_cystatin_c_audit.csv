@@ -1,0 +1,5 @@
+cohort,cycle,raw_file_pattern,n_with_cystatin_c,files_found_with_cys_label,notes
+NHANES,August 2017 - March 2020 (P_),P_CYS_*.XPT,0,(none),No cystatin C XPT file present in data/raw/nhanes/
+KNHANES,VIII-19,DN3_*/CYC_*,0,(none),Cystatin C not assayed in KNHANES VIII per public codebook.
+KNHANES,VIII-20,DN3_*/CYC_*,0,(none),Cystatin C not assayed in KNHANES VIII per public codebook.
+KNHANES,VIII-21,DN3_*/CYC_*,0,(none),Cystatin C not assayed in KNHANES VIII per public codebook.

@@ -20,31 +20,35 @@ Documented in: `outputs/PROTOCOL_QUESTIONS.md`.
 
 ## Variable availability
 
-### KNHANES Stage 4 conservative bias
+### Stage 4 self-reported CVD validity asymmetry
 
-KNHANES VIII does not contain self-reported heart failure or coronary
-heart disease variables comparable to NHANES `MCQ160B` and `MCQ160C`.
-KNHANES Stage 4 classification is therefore based on self-reported MI,
-angina, and stroke only, producing a conservative bias in Korean Stage 4
-prevalence. Despite this conservative bias, our computed Korean Stage 4
-prevalence (4.99%) exceeds the Park et al. 2025 published value (2.8%),
-suggesting that one or more of the included conditions may be defined more
-broadly in KNHANES self-report than in NHANES self-report or in Park et
-al.'s ascertainment. See
-`outputs/staging_diagnostics/knhanes_stage4_variable_audit.md` for the
-variable wording audit. The variable wording is "physician diagnosed,"
-which is the conservative wording, so the discrepancy is more likely
-due to differences in ascertainment methodology (e.g., Park et al. may use
-NHIS-linked hospitalization data) than to question-wording inflation.
+Stage 4 in both datasets is defined by self-reported physician-diagnosed
+myocardial infarction, angina, or stroke. Self-reported CVD is known to
+under-ascertain true clinical disease versus medical records or claims
+data, and the magnitude of under-ascertainment differs between US and
+Korean populations (literature reviewed in A5). KNHANES self-reported MI
+and angina specifically may have lower sensitivity than NHANES analogues
+due to differences in healthcare access patterns and diagnostic
+communication norms. We therefore do not interpret cross-national Stage 4
+prevalence differences as biological; they are confounded by differential
+reporting validity. The paper's cross-national comparison framework is
+positioned on the overall CKM staging structure (Stages 0-2 prevalences,
+transition patterns, feature importance) rather than on Stage 4
+differences. A sensitivity analysis using a stricter Stage 4 definition
+(diagnosis plus active cardiovascular medication) was completed in Phase 6
+(Block 5; `outputs/phase6/stage4_definition_sensitivity.csv`) and may partially
+address reporting validity differences.
 
-### KNHANES locked Set B = 19 of 30 candidate features
+### KNHANES locked Set B = 23 of 34 candidate features
 
 Eleven Set B candidates are absent from KNHANES VIII public-use files:
 ALP, GGT, total bilirubin, serum albumin, total protein, serum sodium,
 serum potassium, serum calcium, serum phosphate, neutrophil percentage,
-and lymphocyte percentage. The locked cross-national Set B contains 19
-features (see `outputs/codebook_comparison/set_b_intersection_final.csv`).
-Per pre-registered protocol thresholds, 19 features is above both gates
+and lymphocyte percentage. Four additional candidates (`uric_acid`, `mcv`,
+`mch`, `mchc`) were added in Block C1 after confirming presence in both
+datasets, bringing the locked cross-national Set B to 23 features (see
+`outputs/codebook_comparison/set_b_intersection_final.csv`). Per
+pre-registered protocol thresholds, 23 features is above both gates
 (>=15 for cross-national feature importance, >=10 for ML), so the
 modeling plan is preserved without downgrade.
 
@@ -99,6 +103,51 @@ TC 130-320; HDL 20-100). The breakdown of explained missingness is in
 `outputs/staging_diagnostics/prevent_missingness_breakdown_nhanes.csv`
 (NHANES) and will be reproduced for KNHANES at the joint-staging gate.
 
+### PREVENT external validation incomplete
+
+During Block A, the PREVENT implementation agreed closely with the official
+AHA online calculator API for all six pre-specified patient profiles (maximum
+pairwise difference <0.05 percentage points). However, the stricter pre-
+specified validation rule required agreement with at least two external
+sources. Preventr could not be installed because Rscript is unavailable on
+this machine, and no Khan supplement worked examples matched the six audit
+profiles. The implementation is therefore strongly supported by the AHA
+calculator comparison but remains formally inconclusive under the two-source
+rule.
+
+### Triglyceride and creatinine assay comparability
+
+NHANES and KNHANES VIII both used enzymatic glycerol-blanking triglyceride
+methods during the analytic period, making a large cross-national TG assay
+artifact unlikely. KNHANES method-comparison literature shows that glycerol
+non-blanking methods used from 2022 onward read about 10 mg/dL higher than
+2018-2021 glycerol-blanking methods; this affects longitudinal KNHANES
+comparisons but is less concerning for the NHANES vs KNHANES VIII comparison.
+Creatinine comparability is less certain: NHANES is Roche enzymatic and
+IDMS-standardized, while public documentation confirming KNHANES `HE_crea`
+method and IDMS traceability was not found during Block A.
+
+### Self-reported CVD outcome comparability
+
+Stage 4 depends on self-reported CVD, and validation differs by setting and
+outcome. US studies show reasonable but imperfect validity for self-reported
+MI and stroke, while Korean HEXA evidence reports low positive predictive
+value for self-reported MI and moderate positive predictive value for stroke.
+No KNHANES-specific validation against NHIS claims was found, and angina is
+particularly vulnerable to diagnostic ambiguity. Korean vs US Stage 4
+prevalence should therefore be interpreted as a measurement-limited
+comparison, not a direct biological prevalence comparison.
+
+### CKM exclusion framework not fully observable
+
+The AHA CKM staging framework is intended for primary prevention contexts.
+NHANES dialysis patients were excluded using `KIQ025`, but KNHANES lacks a
+clean dialysis variable. Active malignancy receiving treatment is observable
+in KNHANES via cancer treatment flags (`DC*_pt`) but not in NHANES public
+P_MCQ beyond cancer history/type. Prior solid organ transplant was not found
+as a clean public variable in either dataset. ESRD defined by eGFR <15 is
+rare in both analytic samples and was audited but not excluded during Block A.
+
 ## Comparator-prevalence discrepancies
 
 ### Stage 2 over-count vs Park et al. 2025 (KNHANES)
@@ -116,15 +165,16 @@ may use a more inclusive Stage 3 definition (e.g., PREVENT >= 10%, or
 including high-risk KDIGO at Stage 3 instead of Stage 2). Pending
 investigator review of the Park et al. operationalization.
 
-### Stage 1 over-count vs Aggarwal et al. (NHANES)
+### Stage 0/1 discrepancy vs Aggarwal et al. (NHANES)
 
-NHANES Stage 0 = 8.01% vs Aggarwal benchmark 13% (Δ = -4.99 pp), Stage 1
-= 23.27% vs 21% (Δ = +2.27 pp). All deviations are within the pre-
-registered ±5 pp warning threshold. Diagnostic decomposition is in
-`outputs/staging_diagnostics/stage1_breakdown_nhanes.csv` and
-`outputs/staging_diagnostics/prediabetes_rule_sensitivity.csv`. No
-implementation change made; the "either" prediabetes rule (HbA1c OR FG) is
-the AHA-CKM primary rule and matches Ndumele et al. 2023.
+NHANES Stage 0 = 8.01%. The earlier working comparator of 13% appears to
+come from a separate NHANES 1999-2018 JAMA Network Open analysis; Aggarwal
+et al.'s 2011-2020 JAMA research letter reports Stage 0 closer to 10.6%.
+Block A found no clear staging bug. Remaining differences are likely
+methodological, including our Asian-specific BMI/waist thresholds for NHANES
+Asian participants, inclusion of self-reported hypertension in Stage 2, and
+different handling of PREVENT-ineligible or missing values. No implementation
+change made; sensitivity analyses are recommended for Block C.
 
 ## Alcohol-quantity conversion
 
@@ -133,3 +183,14 @@ Cross-national alcohol thresholds (none / moderate / heavy) are applied
 identically in terms of drink-count units, which under-states pure-
 ethanol exposure on the Korean side. This is documented in the data
 dictionary and will be flagged in the manuscript methods footnote.
+
+### KNHANES creatinine traceability pending KDCA confirmation
+
+KNHANES VIII creatinine measurement method was IDMS-traceability uncertain
+at the time of analysis (verified A2). Modern Korean clinical laboratories
+almost universally use IDMS-traceable enzymatic methods, and confirmation
+from KDCA is being sought through the Korean co-investigator. If
+traceability is not confirmed, the multi-equation eGFR sensitivity
+analysis (CKD-EPI 2021 primary, CKD-EPI 2009 and MDRD as sensitivity; Phase 7,
+`outputs/phase7/egfr_equation_sensitivity.csv`) provides a robustness check;
+agreement across equations would mitigate the traceability concern.

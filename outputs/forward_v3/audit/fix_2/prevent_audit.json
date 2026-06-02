@@ -1,0 +1,22 @@
+{
+  "model": "AHA PREVENT base (prevent_10yr_total_cvd in derived_variables.py)",
+  "inputs": [
+    "sex",
+    "age",
+    "total_cholesterol",
+    "hdl_cholesterol",
+    "systolic_bp",
+    "has_diabetes",
+    "current_smoker",
+    "bmi",
+    "egfr",
+    "on_htn_meds",
+    "on_cholesterol_meds"
+  ],
+  "excluded_from_equation": [
+    "uacr",
+    "hba1c",
+    "sdi"
+  ],
+  "order": "harmonization computes PREVENT on raw rows -> FeaturePreparer train-median impute"
+}

@@ -34,6 +34,7 @@ NHANES_FILES = {
         "SEQN",
         "BMXBMI",
         "BMXWAIST",
+        "BMXHT",
     ],
     # 2017-March 2020 uses oscillometric BP (BPXO*); auscultatory BPX* is absent.
     "P_BPXO": [
@@ -104,6 +105,12 @@ NHANES_FILES = {
         "LBXGLU",
         "WTSAFPRP",
     ],
+    "P_FASTQX": [
+        "SEQN",
+        "PHAFSTHR",  # fasting hours
+        "PHAFSTMN",  # fasting minutes
+        "PHDSESN",   # session in which SP was examined
+    ],
     "P_GHB": [
         "SEQN",
         "LBXGH",
@@ -139,7 +146,31 @@ NHANES_FILES = {
         "URXUMA",   # urine albumin
         "URXUCR",   # urine creatinine
     ],
+    "P_HSCRP": [
+        "SEQN",
+        "LBXHSCRP",
+    ],
+    "P_INS": [
+        "SEQN",
+        "LBXIN",
+        "WTSAFPRP",
+    ],
+    "P_RXQ_RX": [
+        "SEQN",
+        "RXDUSE",
+        "RXDDRUG",
+        "RXDDRGID",
+    ],
+    "P_LUX": [
+        "SEQN",
+        "LUXCAPM",
+        "LUXKAPM",
+    ],
 }
+
+
+# Optional v2 files — harmonization proceeds if absent (logged to missing_variables.csv).
+OPTIONAL_V2_FILES = frozenset({"P_HSCRP", "P_INS", "P_RXQ_RX", "P_LUX"})
 
 
 def file_url(name: str) -> str:

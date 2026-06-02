@@ -1,0 +1,3 @@
+cohort,evaluation,model,metric,point,ci_lower,ci_upper,bootstrap_method,n_boot,n_boot_success,n_test,n_psu
+NHANES,internal,ensemble_xgb_lgb,qwk,0.6558742777102304,0.6260309129012994,0.6844437661885632,iid,2000,2000,2331,3
+NHANES,internal,ensemble_xgb_lgb,qwk,0.6558742777102304,0.64747865524027,0.7798393796732207,psu,2000,2000,2331,3

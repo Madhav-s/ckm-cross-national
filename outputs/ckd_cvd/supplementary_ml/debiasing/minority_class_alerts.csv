@@ -1,0 +1,9 @@
+cohort,outcome,strategy,minority_sensitivity,alert
+knhanes,cvd,baseline_none,0.44086021505376344,True
+knhanes,cvd,class_weight_balanced,0.35125448028673834,True
+knhanes,cvd,cost_sensitive_fn_inv_prev,0.34767025089605735,True
+knhanes,cvd,cv_tuned_sample_reweight,0.36917562724014336,True
+knhanes,stage4_ckm,baseline_none,0.2935153583617747,True
+knhanes,stage4_ckm,class_weight_balanced,0.3993174061433447,True
+knhanes,stage4_ckm,cost_sensitive_fn_inv_prev,0.3993174061433447,True
+knhanes,stage4_ckm,cv_tuned_sample_reweight,0.4539249146757679,True

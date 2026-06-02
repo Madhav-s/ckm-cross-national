@@ -1,0 +1,3 @@
+cohort,within_one_accuracy,spearman_rho,kendall_tau_b,qwk,recall_stage3,two_stage_error_rate,primary_metric_note
+NHANES,0.8768768768768769,0.5864299328913312,0.5379443389532778,0.5407278758428592,0.5454545454545454,0.1093951093951094,Companion metrics primary; QWK secondary (Landis-Koch)
+KNHANES,0.9208531641106998,0.6857631645885788,0.6398571331627855,0.6321179508925769,0.5172413793103449,0.0742111757447558,Companion metrics primary; QWK secondary (Landis-Koch)

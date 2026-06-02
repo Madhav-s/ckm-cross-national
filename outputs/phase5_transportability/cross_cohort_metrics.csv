@@ -1,0 +1,226 @@
+scenario,description,train_dataset,test_dataset,model,registry,weight_spec,metric,point_estimate,ci_lower,ci_upper
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,logistic_regression,pre_registered,unweighted,auroc,0.7786239706768427,0.7532030151636875,0.8024898950592488
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,logistic_regression,pre_registered,unweighted,auprc,0.4913926972906142,0.4504013508985687,0.5334968839588707
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,logistic_regression,pre_registered,unweighted,brier,0.1902553064572031,0.1838675514640049,0.196939155955287
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_intercept,-1.5380918249985507,-1.5943224971772303,-1.4877919020652899
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_slope,1.0571015348324377,0.9288431984929282,1.1990715138092227
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,random_forest,pre_registered,unweighted,auroc,0.7725183269732879,0.7478782762602932,0.7954932905703956
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,random_forest,pre_registered,unweighted,auprc,0.47956930484094284,0.4389655036036851,0.5236429614677199
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,random_forest,pre_registered,unweighted,brier,0.12095065576633364,0.11619287190795544,0.12568628808266213
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,random_forest,pre_registered,unweighted,calibration_intercept,0.09631384235134505,-0.060798113509856054,0.26841515307526265
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,random_forest,pre_registered,unweighted,calibration_slope,1.0422861804591839,0.9344228748029767,1.161280443225172
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,xgboost,pre_registered,unweighted,auroc,0.7469459228760794,0.720526492518578,0.770962825115485
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,xgboost,pre_registered,unweighted,auprc,0.4444994091350942,0.4041906335230066,0.4872039648382394
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,xgboost,pre_registered,unweighted,brier,0.12560905474082662,0.12093050410858244,0.13046079597664262
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,xgboost,pre_registered,unweighted,calibration_intercept,-0.05708599667358234,-0.21211524127134246,0.10639920171010184
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,xgboost,pre_registered,unweighted,calibration_slope,0.9577852721407569,0.8488477013492401,1.0744034289600428
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,lightgbm,pre_registered,unweighted,auroc,0.7527000903795944,0.7257929240309299,0.7774650092890139
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,lightgbm,pre_registered,unweighted,auprc,0.46528476753394127,0.424182016626576,0.5098864449743208
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,lightgbm,pre_registered,unweighted,brier,0.12305528140111964,0.11842518092163236,0.12762987106376167
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_intercept,0.08998371262103412,-0.08310342128348966,0.26394970777670684
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_slope,1.053930213183235,0.9279237529733331,1.186341840489056
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,svm_rbf,pre_registered,unweighted,auroc,0.7868447479413536,0.7630262100823458,0.810154837818839
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,svm_rbf,pre_registered,unweighted,auprc,0.48679267599707665,0.4444376650099757,0.5307463425455519
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,svm_rbf,pre_registered,unweighted,brier,0.11923864758532113,0.11448054533466002,0.12417470959943623
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_intercept,0.0955543370141117,-0.0569341045397522,0.2603677850159156
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_slope,1.0914844908029464,0.9771667239319096,1.2166943597806368
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auroc,0.783112823860213,0.7579311545993171,0.8071645599015864
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auprc,0.5101718321301627,0.46957555003841295,0.553955349972454
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,brier,0.11786535382270813,0.11305641271173954,0.12255570869892836
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_intercept,0.05289247089012746,-0.09927468618918676,0.22597814974916766
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_slope,1.087027997334894,0.9603757578500056,1.226798091907615
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,catboost,exploratory,unweighted,auroc,0.7482652138983732,0.7222332546696124,0.7746578128138181
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,catboost,exploratory,unweighted,auprc,0.45668787884483975,0.4145640191276878,0.5013246783050178
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,catboost,exploratory,unweighted,brier,0.12445747935313282,0.11990721509458538,0.1290617397996732
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,catboost,exploratory,unweighted,calibration_intercept,0.029197523190827614,-0.14526895067389975,0.2193604247507173
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,catboost,exploratory,unweighted,calibration_slope,1.0139861855645615,0.8890963336943364,1.1585983021758557
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_deep,exploratory,unweighted,auroc,0.7795114480819441,0.7546858367644105,0.8038545014059049
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_deep,exploratory,unweighted,auprc,0.49985720546377477,0.4584773099117568,0.5447614983861939
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_deep,exploratory,unweighted,brier,0.11860238760709763,0.11337155532091855,0.12381669655442237
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_intercept,-0.022264319952951844,-0.16550993516763285,0.13598584016947932
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_slope,0.9800830831641351,0.8718747538187421,1.1025658505227711
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,ft_transformer,exploratory,unweighted,auroc,0.7837203755774251,0.7602844132858003,0.8063431411930106
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,ft_transformer,exploratory,unweighted,auprc,0.4906043037107174,0.44886286551279225,0.5330927699455384
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,ft_transformer,exploratory,unweighted,brier,0.1199260726571083,0.11546684727072716,0.12444653101265431
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_intercept,0.30884921253701764,0.14634124146896005,0.47780742420132527
+nhanes_internal,NHANES train -> NHANES test,NHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_slope,1.1318931703850066,1.0217816759320077,1.247127933987701
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,logistic_regression,pre_registered,unweighted,auroc,0.763336015769325,0.7443414710673183,0.7822420158081658
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,logistic_regression,pre_registered,unweighted,auprc,0.32765116685680834,0.29679730929862047,0.3633654806563095
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,logistic_regression,pre_registered,unweighted,brier,0.21468404735462923,0.21018788678967912,0.21915161491163845
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,logistic_regression,pre_registered,unweighted,calibration_intercept,-2.150218385147177,-2.1950075465243035,-2.110125291674408
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,logistic_regression,pre_registered,unweighted,calibration_slope,0.9807163149404372,0.8884075375273848,1.0834469896909653
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,random_forest,pre_registered,unweighted,auroc,0.7538537259157302,0.7356027606635933,0.7734916228494996
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,random_forest,pre_registered,unweighted,auprc,0.30861509523577085,0.2801109053891974,0.3430839029614261
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,random_forest,pre_registered,unweighted,brier,0.09619554910452811,0.09356623563620706,0.0987246525665225
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,random_forest,pre_registered,unweighted,calibration_intercept,-0.5343841552281156,-0.6433711164832896,-0.4162146209155056
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,random_forest,pre_registered,unweighted,calibration_slope,0.9817764569947798,0.8988306662436667,1.0727773637626503
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,xgboost,pre_registered,unweighted,auroc,0.7406362046322392,0.7206299886026815,0.761565001128808
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,xgboost,pre_registered,unweighted,auprc,0.3206987199416669,0.2924157309939869,0.3551102183777831
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,xgboost,pre_registered,unweighted,brier,0.09649861714812917,0.09362743929494714,0.0991696312814847
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,xgboost,pre_registered,unweighted,calibration_intercept,-0.6227762154077424,-0.7281580331076113,-0.5029364234543319
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,xgboost,pre_registered,unweighted,calibration_slope,0.9172373626116248,0.8362671904723182,1.0092366268106392
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,lightgbm,pre_registered,unweighted,auroc,0.7371267347835481,0.7166802609124168,0.7579983171052024
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,lightgbm,pre_registered,unweighted,auprc,0.31622069124535,0.2882747376535051,0.35167045329385416
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,lightgbm,pre_registered,unweighted,brier,0.09688871702788929,0.0941701421798894,0.09936450141186254
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,lightgbm,pre_registered,unweighted,calibration_intercept,-0.5886468060791155,-0.7021775842209029,-0.4611341519019668
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,lightgbm,pre_registered,unweighted,calibration_slope,0.972967140882841,0.8844449241477363,1.0729929835669658
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,svm_rbf,pre_registered,unweighted,auroc,0.7783279199104722,0.7609205223649618,0.7962579714472288
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,svm_rbf,pre_registered,unweighted,auprc,0.33607253968427914,0.3053254143875924,0.36971124286453455
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,svm_rbf,pre_registered,unweighted,brier,0.09606083652726799,0.09328108851521938,0.09872171920210819
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,svm_rbf,pre_registered,unweighted,calibration_intercept,-0.5427796984746084,-0.6409607282621578,-0.43782010525986015
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,svm_rbf,pre_registered,unweighted,calibration_slope,1.0822098302741472,0.9976352838835366,1.174160204024501
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,auroc,0.780764263640976,0.7627992327140668,0.7992345726551746
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,auprc,0.36512135885338465,0.33323869041297266,0.4015627005640044
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,brier,0.09516723453998566,0.09259480033069849,0.09763969648629427
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,calibration_intercept,-0.4877456085519208,-0.5897996358030537,-0.3758865523641518
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,calibration_slope,1.1733168543472021,1.074971154997848,1.2846501679995856
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,catboost,exploratory,unweighted,auroc,0.7269917390681631,0.70606303360449,0.7492154785053128
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,catboost,exploratory,unweighted,auprc,0.3158702430986223,0.28608650838244126,0.35143644193608364
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,catboost,exploratory,unweighted,brier,0.09551916931474584,0.09300486309690731,0.09788721533870128
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,catboost,exploratory,unweighted,calibration_intercept,-0.5189846314470757,-0.654164673108136,-0.379070518440663
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,catboost,exploratory,unweighted,calibration_slope,0.9537036656389787,0.8555768879865632,1.063496189662653
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_deep,exploratory,unweighted,auroc,0.779054058974751,0.7615379491866514,0.7971099407315161
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_deep,exploratory,unweighted,auprc,0.3538757433212873,0.3231722086849082,0.3898582635270634
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_deep,exploratory,unweighted,brier,0.09500300139188766,0.0919673539698124,0.09776662029325962
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_deep,exploratory,unweighted,calibration_intercept,-0.6184413912389265,-0.7090191208832295,-0.5180692608973048
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,neural_network_deep,exploratory,unweighted,calibration_slope,0.9788910436673796,0.9004466232442313,1.063065719716497
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,ft_transformer,exploratory,unweighted,auroc,0.7550679530221707,0.7367388587873448,0.7739158133849915
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,ft_transformer,exploratory,unweighted,auprc,0.302604287517027,0.2744263309573439,0.33612424790628087
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,ft_transformer,exploratory,unweighted,brier,0.09655888378620148,0.09400396533310414,0.09895609244704247
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,ft_transformer,exploratory,unweighted,calibration_intercept,-0.4670494590588034,-0.5852912139563844,-0.33920404062075976
+nhanes_to_knhanes,NHANES train -> KNHANES test (transportability),NHANES,KNHANES,ft_transformer,exploratory,unweighted,calibration_slope,1.0447381592291334,0.9551779984598855,1.1458094189680106
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,logistic_regression,pre_registered,unweighted,auroc,0.7398850170717011,0.7113238727656156,0.7664402678750752
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,logistic_regression,pre_registered,unweighted,auprc,0.4598535556456634,0.41690081164803827,0.5060345269263726
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,logistic_regression,pre_registered,unweighted,brier,0.22177543852393522,0.2129201731869098,0.23122333448601448
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_intercept,-1.6578475050965626,-1.7239628930095565,-1.6033378186260099
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_slope,0.6678448272258981,0.5785474885703407,0.7688273295732848
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,random_forest,pre_registered,unweighted,auroc,0.7296645912833901,0.7030749146414943,0.7553690186282386
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,random_forest,pre_registered,unweighted,auprc,0.3916957511656119,0.3535796034417855,0.4345129298897462
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,random_forest,pre_registered,unweighted,brier,0.13187228793209071,0.12815900514021242,0.1355066409456706
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,random_forest,pre_registered,unweighted,calibration_intercept,0.09061244840517084,-0.11549087337740592,0.30598974796911116
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,random_forest,pre_registered,unweighted,calibration_slope,0.8407954383902636,0.724929529494682,0.9713876169725087
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,xgboost,pre_registered,unweighted,auroc,0.7338358606145813,0.7075169147921271,0.7593100710484033
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,xgboost,pre_registered,unweighted,auprc,0.3908419139908753,0.3522211401135244,0.4328819067275756
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,xgboost,pre_registered,unweighted,brier,0.13253156805303337,0.1285045792234137,0.13662774433359964
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,xgboost,pre_registered,unweighted,calibration_intercept,0.07679063711493364,-0.11951190816318015,0.28918323218143394
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,xgboost,pre_registered,unweighted,calibration_slope,0.7772590116281382,0.6681713253958997,0.8967570479748584
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,lightgbm,pre_registered,unweighted,auroc,0.7338559449688692,0.7075962166097609,0.7594486530929905
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,lightgbm,pre_registered,unweighted,auprc,0.4105600610619305,0.3695205802619529,0.4544466100481852
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,lightgbm,pre_registered,unweighted,brier,0.13082128306884178,0.12675940634923008,0.1349967081964638
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_intercept,0.06512699522027329,-0.12838463968874475,0.26876251497388104
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_slope,0.7829514807668215,0.6734581334156663,0.9010952033819591
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,svm_rbf,pre_registered,unweighted,auroc,0.7451446073508736,0.7176101972032537,0.7720991602229363
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,svm_rbf,pre_registered,unweighted,auprc,0.4481095325982823,0.4047126479191031,0.49478891116857104
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,svm_rbf,pre_registered,unweighted,brier,0.1258394872196536,0.12103212290878981,0.1307411961986431
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_intercept,-0.007908150139537695,-0.16933180847701354,0.16215460753970526
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_slope,0.8233877702512704,0.7210573090766486,0.9364743412683902
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auroc,0.756345400682868,0.7289289076621812,0.7825907247941354
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auprc,0.4811092790814215,0.4383739668058295,0.5255680191909717
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_shallow,pre_registered,unweighted,brier,0.12388725578784943,0.11926696933805943,0.12859527505934237
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_intercept,-0.10694773156201057,-0.28585537257047294,0.08463438170196827
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_slope,0.7230933432902383,0.613091755465784,0.8438851211467907
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,catboost,exploratory,unweighted,auroc,0.7346216609760995,0.7069948784896566,0.7602853861217113
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,catboost,exploratory,unweighted,auprc,0.40908641765617043,0.3699345940522478,0.4533291721142296
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,catboost,exploratory,unweighted,brier,0.13182812532263502,0.12782868434741862,0.13584987659227638
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,catboost,exploratory,unweighted,calibration_intercept,0.002061041725154399,-0.19809883167699138,0.21484001474928072
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,catboost,exploratory,unweighted,calibration_slope,0.6950443493341683,0.5877397684069882,0.8111846509135757
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_deep,exploratory,unweighted,auroc,0.7532724944768026,0.7248606334103233,0.7803033992769632
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_deep,exploratory,unweighted,auprc,0.47209465976166387,0.42881145700855555,0.5187056144700586
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_deep,exploratory,unweighted,brier,0.12483624368906021,0.1197813143953681,0.12989321425557138
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_intercept,-0.2226176933762748,-0.3871914680571053,-0.05069697961607259
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_slope,0.6845444231406221,0.5815668112262841,0.8009156979161776
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,ft_transformer,exploratory,unweighted,auroc,0.7101287909218719,0.6813954232777666,0.737362579082145
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,ft_transformer,exploratory,unweighted,auprc,0.4248268498698123,0.3834493526123754,0.4678462154325788
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,ft_transformer,exploratory,unweighted,brier,0.1303347796201706,0.12577258609235287,0.13496030457317829
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_intercept,-0.2582882501273612,-0.42403237640545827,-0.09921180752177323
+knhanes_to_nhanes,KNHANES train -> NHANES test (reverse transport),KNHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_slope,0.7304683727694798,0.6219959382414891,0.8433057513687402
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,logistic_regression,pre_registered,unweighted,auroc,0.7786892448282788,0.7528610476501306,0.8041382870556336
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,logistic_regression,pre_registered,unweighted,auprc,0.4912147949017849,0.4480631895176446,0.5379443066697417
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,logistic_regression,pre_registered,unweighted,brier,0.1902625827169698,0.1835576857630533,0.1970407523280498
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_intercept,-1.5379534051361143,-1.5970634122848617,-1.4842401460518566
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,logistic_regression,pre_registered,unweighted,calibration_slope,1.0598988228809585,0.936175212484651,1.2074728939415214
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,random_forest,pre_registered,unweighted,auroc,0.7754481321550512,0.749239869953806,0.7997018101024301
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,random_forest,pre_registered,unweighted,auprc,0.4710934331826931,0.4284259714441356,0.5187591226666619
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,random_forest,pre_registered,unweighted,brier,0.1208722802868718,0.1155330260639062,0.1263446028153256
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,random_forest,pre_registered,unweighted,calibration_intercept,-0.0473498909756369,-0.2050789367112247,0.1129910620289514
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,random_forest,pre_registered,unweighted,calibration_slope,0.9585842663914436,0.8495714123292356,1.074371581754506
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,xgboost,pre_registered,unweighted,auroc,0.7469998995782285,0.7191630472986544,0.7727267962944366
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,xgboost,pre_registered,unweighted,auprc,0.4381282411559804,0.3976583208875393,0.4849289527786793
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,xgboost,pre_registered,unweighted,brier,0.1258568099098777,0.1208028687550628,0.1306914849322474
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,xgboost,pre_registered,unweighted,calibration_intercept,-0.0901355814660934,-0.241959095009144,0.0727454804695297
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,xgboost,pre_registered,unweighted,calibration_slope,0.9284896512072638,0.8188104717006984,1.051752712344669
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,lightgbm,pre_registered,unweighted,auroc,0.7492480919863427,0.723032925788311,0.775693161277365
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,lightgbm,pre_registered,unweighted,auprc,0.4523087474089452,0.4107255276875231,0.4987681516331121
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,lightgbm,pre_registered,unweighted,brier,0.1249723211141114,0.1196220957737422,0.1301170612419375
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_intercept,-0.1561749739627446,-0.2987059230225251,0.0069115632001877
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,lightgbm,pre_registered,unweighted,calibration_slope,0.8868369664074907,0.7851289358147252,1.0043744211156818
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,svm_rbf,pre_registered,unweighted,auroc,0.7868397268527818,0.7630274653544888,0.8114615447378992
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,svm_rbf,pre_registered,unweighted,auprc,0.4867975248426324,0.4449613674953553,0.5354431906135617
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,svm_rbf,pre_registered,unweighted,brier,0.1192530584841933,0.1142171038031516,0.1241433742057675
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_intercept,0.1134303243817472,-0.0410253043996954,0.2900294479858814
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,svm_rbf,pre_registered,unweighted,calibration_slope,1.0975542573736503,0.9858668215963576,1.232074005337494
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auroc,0.7857074713797951,0.7604349204157461,0.8115786930106448
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,auprc,0.5124293740324576,0.4710973113679297,0.5589499955394109
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,brier,0.1174805164337158,0.112548734433949,0.1223002115264535
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_intercept,0.0838842572350599,-0.0701909196646014,0.2687957217168233
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_shallow,pre_registered,unweighted,calibration_slope,1.1183135719925763,0.9928292261570048,1.268240572812117
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,catboost,exploratory,unweighted,auroc,0.7323458525808395,0.703095689395461,0.7593345174733882
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,catboost,exploratory,unweighted,auprc,0.4359138020242429,0.3936715535590239,0.4814140158885687
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,catboost,exploratory,unweighted,brier,0.1267706326350849,0.1217927075360119,0.1316173800599278
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,catboost,exploratory,unweighted,calibration_intercept,-0.1642550097473666,-0.3284631839404476,0.0097398955227691
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,catboost,exploratory,unweighted,calibration_slope,0.8768735028200074,0.7543932289456505,1.0099810042335522
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_deep,exploratory,unweighted,auroc,0.7855292227354891,0.7601944102731473,0.8111999460232979
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_deep,exploratory,unweighted,auprc,0.5090733652210443,0.4654148911573731,0.5555288926365671
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_deep,exploratory,unweighted,brier,0.1177060008049011,0.1121367154642939,0.1229925183579325
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_intercept,-0.0189093170562819,-0.1576548010125758,0.143234564273714
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,neural_network_deep,exploratory,unweighted,calibration_slope,1.01609924827148,0.9065528237921364,1.1421569357329395
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,ft_transformer,exploratory,unweighted,auroc,0.7870669311106647,0.76232645862623,0.8115343819039967
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,ft_transformer,exploratory,unweighted,auprc,0.4963593915025537,0.4545911371706047,0.5430349917624836
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,ft_transformer,exploratory,unweighted,brier,0.1185684651136398,0.1135332502424717,0.1236188277602195
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_intercept,0.1401972531374753,-0.0077966985643842,0.3123410228245727
+nhanes_internal_phase4,NHANES internal (Phase 4 reference),NHANES,NHANES,ft_transformer,exploratory,unweighted,calibration_slope,1.1188041638057222,1.0093928721191163,1.2452165635935135
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,logistic_regression,pre_registered,unweighted,auroc,0.82743956022615,0.8117593260167161,0.8428772676294305
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,logistic_regression,pre_registered,unweighted,auprc,0.3936283249978177,0.3633588693942769,0.4276422490738081
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,logistic_regression,pre_registered,unweighted,brier,0.1674949962616663,0.162040697813802,0.1730105830908817
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,logistic_regression,pre_registered,unweighted,calibration_intercept,-1.9909995397291569,-2.035827910987718,-1.9521516130704428
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,logistic_regression,pre_registered,unweighted,calibration_slope,0.8737009102560381,0.8087455608273626,0.9468428174588208
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,random_forest,pre_registered,unweighted,auroc,0.8251340004223927,0.8095109196992758,0.8405493364915678
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,random_forest,pre_registered,unweighted,auprc,0.3843175545507706,0.3534809764793489,0.4206338166070079
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,random_forest,pre_registered,unweighted,brier,0.0851736551675827,0.0829549158458027,0.0874226379668148
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,random_forest,pre_registered,unweighted,calibration_intercept,0.124629024305069,-0.0005288257984119,0.2560051387432928
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,random_forest,pre_registered,unweighted,calibration_slope,1.0912192096899704,1.0139129970236695,1.1755399821532315
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,xgboost,pre_registered,unweighted,auroc,0.8180768269088385,0.8014076492514668,0.8339522887490624
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,xgboost,pre_registered,unweighted,auprc,0.3739661426474913,0.3433209925533543,0.4102896865053142
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,xgboost,pre_registered,unweighted,brier,0.0861133283470698,0.0840351136559752,0.0882309935131346
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,xgboost,pre_registered,unweighted,calibration_intercept,0.2651526864352146,0.1120726251630383,0.4173747558427518
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,xgboost,pre_registered,unweighted,calibration_slope,1.152362507727867,1.0626673255987058,1.2465985353565006
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,lightgbm,pre_registered,unweighted,auroc,0.8269473757036844,0.8107763376373686,0.8427156538953582
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,lightgbm,pre_registered,unweighted,auprc,0.3902500195041266,0.3589790098609495,0.4259263626006349
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,lightgbm,pre_registered,unweighted,brier,0.0850381457399662,0.0828239340460623,0.0871884158713183
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,lightgbm,pre_registered,unweighted,calibration_intercept,0.2815084116946346,0.1386291048617375,0.4312644303730733
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,lightgbm,pre_registered,unweighted,calibration_slope,1.17013268357867,1.0827697781569854,1.264066861548825
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,svm_rbf,pre_registered,unweighted,auroc,0.83339781496775,0.8183547996487344,0.848803349828494
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,svm_rbf,pre_registered,unweighted,auprc,0.391382363743279,0.3596760269989426,0.4275684354321781
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,svm_rbf,pre_registered,unweighted,brier,0.0843416814358209,0.0819185309956461,0.0867661068802779
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,svm_rbf,pre_registered,unweighted,calibration_intercept,0.102788504721111,-0.022363691559312,0.2322041059765011
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,svm_rbf,pre_registered,unweighted,calibration_slope,1.049566405546962,0.9786736307175132,1.1298134070037469
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,auroc,0.8355050747804893,0.8202827056918621,0.8506176657830407
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,auprc,0.4172199554432256,0.385058609860177,0.4533821349374085
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,brier,0.0830335617065429,0.0806931817904114,0.0852888483554124
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,calibration_intercept,0.0666342848584803,-0.0622563640636175,0.1984032510198012
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_shallow,pre_registered,unweighted,calibration_slope,1.0349514807617144,0.9546080549276308,1.12717135877563
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,catboost,exploratory,unweighted,auroc,0.8228663709918216,0.8060906545022443,0.8388775856376794
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,catboost,exploratory,unweighted,auprc,0.3852662172453145,0.3538183889372528,0.4206129689230147
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,catboost,exploratory,unweighted,brier,0.0851698055474831,0.0829450391656649,0.0874177441137018
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,catboost,exploratory,unweighted,calibration_intercept,0.1616267245658816,0.0228874801803864,0.3038652927779793
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,catboost,exploratory,unweighted,calibration_slope,1.1181915036060717,1.0304626743939145,1.208379238087364
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_deep,exploratory,unweighted,auroc,0.8354829234425486,0.8196112622257179,0.8505304335107868
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_deep,exploratory,unweighted,auprc,0.4112884805715536,0.378999210030392,0.4455338390807196
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_deep,exploratory,unweighted,brier,0.0835716947913169,0.0811826560646295,0.0859460793435573
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_deep,exploratory,unweighted,calibration_intercept,-0.0198261773566217,-0.1413856894844213,0.1033593897120564
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,neural_network_deep,exploratory,unweighted,calibration_slope,0.9761012370615052,0.8964969280938955,1.0628621423763025
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,ft_transformer,exploratory,unweighted,auroc,0.7397812540206196,0.7200099749295406,0.7609387023928299
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,ft_transformer,exploratory,unweighted,auprc,0.268704857477647,0.2472204544315925,0.2973948177758362
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,ft_transformer,exploratory,unweighted,brier,0.0936716943979263,0.0921949820592999,0.0951280266046524
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,ft_transformer,exploratory,unweighted,calibration_intercept,0.0487365785006964,-0.133398756378497,0.2449024901191355
+knhanes_internal_phase4,KNHANES internal (Phase 4 reference),KNHANES,KNHANES,ft_transformer,exploratory,unweighted,calibration_slope,1.0277441569313877,0.9257318894983084,1.1402737284656062

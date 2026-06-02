@@ -1,0 +1,94 @@
+# Set A + Set B predictor pools for CKD/CVD extension (machine-readable).
+# Generated for preregistration amendment; do not edit Phase 4 artifacts.
+
+set_a_features:
+  - age
+  - sex
+  - is_asian
+  - bmi
+  - waist
+  - sbp_mean
+  - dbp_mean
+  - total_cholesterol
+  - hdl
+  - triglycerides
+  - ldl_martin_hopkins
+  - fasting_glucose
+  - hba1c
+  - serum_creatinine
+  - egfr_ckd_epi_2021
+  - urine_albumin
+  - urine_creatinine
+  - uacr
+  - smoking_current
+  - has_diabetes
+  - has_hypertension
+
+set_b_features:
+  - bun
+  - bun_creatinine_ratio
+  - tg_hdl_ratio
+  - tc_hdl_ratio
+  - ldl_hdl_ratio
+  - non_hdl
+  - alt
+  - ast
+  - hemoglobin
+  - hematocrit
+  - rbc
+  - wbc
+  - platelets
+  - alcohol_category
+  - pa_met_min_week
+  - pa_category
+  - education_2level
+  - indfmpir
+  - income_quintile_harmonized
+  - uric_acid
+  - mcv
+  - mch
+  - mchc
+
+# Excluded from all outcome-specific models (labels / staging leakage)
+always_exclude:
+  - ckm_stage
+  - ckm_stage_sensitivity_prevent10
+  - ridreth3
+  - bp_rule_used
+  - smoking_status
+  - kdigo_category
+
+ckd_model_exclude:
+  - serum_creatinine
+  - egfr_ckd_epi_2021
+  - urine_albumin
+  - urine_creatinine
+  - uacr
+  - bun
+  - bun_creatinine_ratio
+
+cvd_model_exclude:
+  - self_reported_mi
+  - self_reported_angina
+  - self_reported_stroke
+  - self_reported_chd
+  - self_reported_hf
+  - on_antihypertensive
+  - on_lipid_lowering
+  - on_glucose_lowering
+  - prevent_10yr_total_cvd
+
+# Phase F primary: intersection of CKD and CVD exclusion lists (+ always_exclude)
+# Phase F supplementary: each component model uses its own full exclusion list
+
+outcome_feature_map:
+  ckd_lab: ckd_features
+  ckd_severe: ckd_features
+  cvd: cvd_features
+  cvd_med_augmented: cvd_features
+  stage4_ckm: stage4_features
+
+primary_model_outcomes:
+  - ckd_lab
+  - cvd
+  - stage4_ckm

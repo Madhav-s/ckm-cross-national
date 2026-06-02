@@ -1,0 +1,13 @@
+global_seed: 20260521
+
+derived_variables:
+  random_state: 20260521
+
+quality_checks:
+  random_state: 20260521
+
+notes: |
+  All randomized steps (sample previews, quintile breakpoints) consume the seeds
+  defined here. No imputation, modeling, or class balancing occurs in this
+  pipeline phase; these seeds exist so that any deterministic preview
+  (e.g. .sample(n=10)) is reproducible.

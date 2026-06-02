@@ -1,0 +1,2 @@
+split_file,n_train_raw,n_test_raw,n_train_valid_albuminuria,n_test_valid_albuminuria,train_idx_identical_to_v3,rows_dropped_test_missing_uacr,dummy_mean_label_auroc
+outputs/forward_v2/splits/split_nhanes_ordinal.npz,4661,2331,4620,2308,True,23,0.5

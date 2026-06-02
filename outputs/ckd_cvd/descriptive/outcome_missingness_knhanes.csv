@@ -1,0 +1,8 @@
+cohort,outcome,missing_pct,prevalence_pct
+KNHANES,ckd_lab,0.0,10.123979082202245
+KNHANES,ckd_severe,0.0,0.2702861507726658
+KNHANES,ckd_self_report,100.0,
+KNHANES,cvd,0.0,4.994418003407955
+KNHANES,cvd_med_augmented,0.0,32.387331805629
+KNHANES,stage4_ckm,0.0,4.994418003407955
+KNHANES,advanced_ckm,0.0,11.587049767906457

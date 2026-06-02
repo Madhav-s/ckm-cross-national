@@ -1,0 +1,9 @@
+cohort,trigger,n,pct_of_stage3
+NHANES,subclinical_cvd,0,0.0
+KNHANES,subclinical_cvd,0,0.0
+NHANES,prevent_ge_20,307,76.1786600496278
+NHANES,kdigo_a3,61,15.136476426799007
+NHANES,kdigo_very_high,35,8.6848635235732
+KNHANES,prevent_ge_20,968,86.27450980392157
+KNHANES,kdigo_a3,92,8.19964349376114
+KNHANES,kdigo_very_high,62,5.52584670231729

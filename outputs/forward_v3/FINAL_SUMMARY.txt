@@ -1,0 +1,3 @@
+MARGINAL: NHANES harmonized QWK 0.4713 is below 0.50 but within [0.47,0.50). Landis-Koch moderate agreement still applies. Companion metrics strong=True (Spearman, Kendall, ±1-stage). Publishability: favorable.
+
+Cross-national harmonization tax on NHANES (native minus harmonized QWK): 0.0015. Best ordinal model: xgboost_softmax. Fix 5 skipped: v2 already uses 5-class ckm_stage stratification with forward_v2 ordinal seeds. Transport metrics in table4_transport_v3.csv.

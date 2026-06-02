@@ -1,0 +1,5 @@
+cohort,bucket,n,pct_of_analytic
+NHANES,neither,4490,64.2162471395881
+NHANES,missing_component,2502,35.7837528604119
+KNHANES,neither,12201,71.69046359950643
+KNHANES,missing_component,4818,28.309536400493567

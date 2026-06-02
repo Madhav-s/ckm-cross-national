@@ -1,0 +1,4 @@
+version,model,qwk,qwk_ci_lower,qwk_ci_upper
+v6,xgboost_baseline_26feat_prevent,0.578,0.545,0.609
+v6.1,ensemble_xgb_lgb,0.6462606751437381,0.6160627258293421,0.6756744607108318
+delta,v6.1 - v6,0.06826067514373813,,

@@ -1,0 +1,6 @@
+{
+  "nhanes_ordinal_split_seed": 20260530,
+  "knhanes_ordinal_split_seed": 20260531,
+  "bootstrap_seed": 20260532,
+  "ordinal_model_seed": 20260533
+}

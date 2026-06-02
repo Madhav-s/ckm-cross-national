@@ -1,0 +1,12 @@
+dataset,set_b_feature,set_a_feature,spearman_r,n_pairwise_complete,flagged_in_other_dataset
+KNHANES_VIII,non_hdl,ldl_martin_hopkins,0.9539417858935646,17019,True
+KNHANES_VIII,tg_hdl_ratio,triglycerides,0.9508206863851911,17019,True
+KNHANES_VIII,non_hdl,total_cholesterol,0.9356567072271794,17019,True
+KNHANES_VIII,ldl_hdl_ratio,ldl_martin_hopkins,0.7660205421825002,17019,True
+KNHANES_VIII,tg_hdl_ratio,hdl,-0.7279949351762655,17019,True
+NHANES_2017_2020,non_hdl,ldl_martin_hopkins,0.9719067095317935,3473,True
+NHANES_2017_2020,tg_hdl_ratio,triglycerides,0.9424226564981255,3473,True
+NHANES_2017_2020,non_hdl,total_cholesterol,0.9146196852034915,6992,True
+NHANES_2017_2020,ldl_hdl_ratio,ldl_martin_hopkins,0.7678944955979766,3473,True
+NHANES_2017_2020,tg_hdl_ratio,hdl,-0.7411655777485296,3473,True
+NHANES_2017_2020,tc_hdl_ratio,hdl,-0.7231109843944323,6992,False

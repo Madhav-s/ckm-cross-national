@@ -1,0 +1,9 @@
+cohort,true_stage,n_true,ml_correct_prevent_wrong,prevent_correct_ml_wrong,both_correct,both_wrong
+NHANES,0,187,0,37,150,0
+NHANES,1,542,0,206,336,0
+NHANES,2,1320,0,372,948,0
+NHANES,3,282,0,167,115,0
+KNHANES,0,721,1,84,635,1
+KNHANES,1,995,1,746,241,7
+KNHANES,2,3404,0,779,2625,0
+KNHANES,3,274,0,198,76,0

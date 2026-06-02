@@ -1,0 +1,35 @@
+{
+  "step": "fix3_missingness",
+  "timestamp": "20260531T041934Z",
+  "n_base": 25,
+  "n_indicators_cohort_rule": 11,
+  "indicator_cols": "see preparer miss_indicator_cols in log",
+  "metrics": [
+    {
+      "qwk": 0.47125102547869924,
+      "mae": 0.5881595881595881,
+      "exact_accuracy": 0.5847275847275847,
+      "within_one_accuracy": 0.8421278421278421,
+      "spearman_rho": 0.515949545852984,
+      "kendall_tau_b": 0.4728162696971975,
+      "cohort": "NHANES",
+      "model": "xgboost_softmax",
+      "n_base_features": 25,
+      "n_model_features": 36,
+      "n_missingness_indicators": 11
+    },
+    {
+      "qwk": 0.5803734078069733,
+      "mae": 0.4491450731535343,
+      "exact_accuracy": 0.6601445443328046,
+      "within_one_accuracy": 0.8979375991538868,
+      "spearman_rho": 0.6188309689824317,
+      "kendall_tau_b": 0.5697707564539224,
+      "cohort": "KNHANES",
+      "model": "xgboost_softmax",
+      "n_base_features": 25,
+      "n_model_features": 36,
+      "n_missingness_indicators": 11
+    }
+  ]
+}

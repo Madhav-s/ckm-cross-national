@@ -1,0 +1,5 @@
+cohort,stage_pair,distance,metric,n_stage_lower,n_stage_higher
+NHANES,2_vs_3,1318.4403055854734,euclidean,3556,403
+NHANES,3_vs_4,131.64840104983742,euclidean,403,846
+KNHANES,2_vs_3,234.99033694200074,euclidean,9551,1122
+KNHANES,3_vs_4,36.654739661914974,euclidean,1122,850

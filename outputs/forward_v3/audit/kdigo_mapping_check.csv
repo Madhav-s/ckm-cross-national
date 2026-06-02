@@ -1,0 +1,45 @@
+egfr_stage,albuminuria_stage,kdigo_category,n,cohort
+G1,A1,low,3807,NHANES
+G1,A2,moderate,376,NHANES
+G1,A3,high,52,NHANES
+G1,,,26,NHANES
+G2,A1,low,1871,NHANES
+G2,A2,moderate,255,NHANES
+G2,A3,high,42,NHANES
+G2,,,19,NHANES
+G3a,A1,moderate,261,NHANES
+G3a,A2,high,82,NHANES
+G3a,A3,very high,27,NHANES
+G3a,,,11,NHANES
+G3b,A1,high,64,NHANES
+G3b,A2,very high,37,NHANES
+G3b,A3,very high,16,NHANES
+G3b,,,6,NHANES
+G4,A1,very high,9,NHANES
+G4,A2,very high,9,NHANES
+G4,A3,very high,19,NHANES
+G4,,,2,NHANES
+G5,A2,very high,1,NHANES
+G1,A1,low,11250,KNHANES
+G1,A2,moderate,683,KNHANES
+G1,A3,high,62,KNHANES
+G1,,,602,KNHANES
+G2,A1,low,3288,KNHANES
+G2,A2,moderate,420,KNHANES
+G2,A3,high,63,KNHANES
+G2,,,156,KNHANES
+G3a,A1,moderate,217,KNHANES
+G3a,A2,high,72,KNHANES
+G3a,A3,very high,27,KNHANES
+G3a,,,23,KNHANES
+G3b,A1,high,48,KNHANES
+G3b,A2,very high,31,KNHANES
+G3b,A3,very high,24,KNHANES
+G3b,,,7,KNHANES
+G4,A1,very high,8,KNHANES
+G4,A2,very high,9,KNHANES
+G4,A3,very high,13,KNHANES
+G4,,,4,KNHANES
+G5,A2,very high,2,KNHANES
+G5,A3,very high,7,KNHANES
+G5,,,3,KNHANES

@@ -1,0 +1,13 @@
+model_type,scenario,binary_cut,peak_net_benefit,peak_threshold_prob,n_thresholds
+binary_cardio_metabolic,knhanes_binary_recalibrated,cmd_positive,0.12062826203599825,0.05,21
+binary_cardio_metabolic,knhanes_binary_strict,cmd_positive,0.11941143180531975,0.05,21
+binary_cardio_metabolic,nhanes_binary_strict,cmd_positive,0.17896091580302106,0.05,21
+ordinal_dichotomized,knhanes_ordinal_recalibrated,stage_ge1,0.8595190478513243,0.05,21
+ordinal_dichotomized,knhanes_ordinal_recalibrated,stage_ge2,0.6653821764791962,0.05,21
+ordinal_dichotomized,knhanes_ordinal_recalibrated,stage_ge3,0.0010243402760840847,0.05,21
+ordinal_dichotomized,knhanes_ordinal_strict,stage_ge1,0.8586831372089846,0.05,21
+ordinal_dichotomized,knhanes_ordinal_strict,stage_ge2,0.6604414261460102,0.05,21
+ordinal_dichotomized,knhanes_ordinal_strict,stage_ge3,0.017778037975918655,0.05,21
+ordinal_dichotomized,nhanes_ordinal_internal,stage_ge1,0.9139063875905981,0.05,21
+ordinal_dichotomized,nhanes_ordinal_internal,stage_ge2,0.6658086658086658,0.05,21
+ordinal_dichotomized,nhanes_ordinal_internal,stage_ge3,0.08383571541466278,0.05,21

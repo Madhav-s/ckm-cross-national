@@ -1,0 +1,3 @@
+cohort,n_total,n_valid_ecg,n_ecg_abnormal,prevalence_abnormal,ecg_available,source
+NHANES,6992,0,0,0.0,False,none — ECG not collected/released for 2017–Mar 2020 pre-pandemic cycle
+KNHANES,16224,0,0,0.0,False,none — no ECG variables in VIII public SAV files; EC_* = employment

@@ -17,3 +17,8 @@ dependencies:
       - requests==2.32.3
       - pyarrow==16.1.0
       - conda-lock==2.5.7
+      - xgboost>=2.0.0
+      - lightgbm>=4.0.0
+      - statsmodels>=0.14.0
+      - mord>=0.7
+      - scipy>=1.11.0

@@ -1,0 +1,13 @@
+cohort,outcome,threshold,net_benefit
+NHANES,lab_suggestive_ckd,0.05,0.138476822687349
+NHANES,lab_suggestive_ckd,0.1,0.10219743553076886
+NHANES,lab_suggestive_ckd,0.2,0.05877305877305878
+NHANES,cvd_harmonized_3item,0.05,0.053647632595001014
+NHANES,cvd_harmonized_3item,0.1,0.030983364316697647
+NHANES,cvd_harmonized_3item,0.2,0.008687258687258689
+KNHANES,lab_suggestive_ckd,0.05,0.06444190857895665
+KNHANES,lab_suggestive_ckd,0.1,0.039896586168400014
+KNHANES,lab_suggestive_ckd,0.2,0.016922263352723427
+KNHANES,cvd_harmonized_3item,0.05,0.02396392885969551
+KNHANES,cvd_harmonized_3item,0.1,0.012378322267269913
+KNHANES,cvd_harmonized_3item,0.2,0.0025559668605676013

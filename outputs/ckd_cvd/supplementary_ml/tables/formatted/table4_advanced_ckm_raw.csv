@@ -1,0 +1,11 @@
+row_type,panel,model,auroc,f1,sensitivity,specificity,tp
+panel,"NHANES (n=2331, events=416)",,,,,,
+model,"NHANES (n=2331, events=416)",Logistic regression,0.7787,0.4956,0.5361,0.8637,223.0
+model,"NHANES (n=2331, events=416)",Random forest,0.7754,0.4909,0.5481,0.8512,228.0
+model,"NHANES (n=2331, events=416)",SVM (RBF),0.7868,0.5116,0.5577,0.8648,232.0
+model,"NHANES (n=2331, events=416)",FT-Transformer,0.7871,0.4989,0.5337,0.8684,222.0
+panel,"KNHANES (n=5673, events=657)",,,,,,
+model,"KNHANES (n=5673, events=657)",Logistic regression,0.8274,0.4329,0.589,0.8517,387.0
+model,"KNHANES (n=5673, events=657)",Random forest,0.8251,0.423,0.6377,0.8196,419.0
+model,"KNHANES (n=5673, events=657)",SVM (RBF),0.8334,0.4429,0.5967,0.8563,392.0
+model,"KNHANES (n=5673, events=657)",FT-Transformer,0.7398,0.3765,0.5814,0.8026,382.0

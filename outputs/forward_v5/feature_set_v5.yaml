@@ -1,0 +1,38 @@
+feature_set_v5:
+- bun
+- bun_creatinine_ratio
+- tg_hdl_ratio
+- tc_hdl_ratio
+- ldl_hdl_ratio
+- non_hdl
+- alt
+- ast
+- hemoglobin
+- hematocrit
+- rbc
+- wbc
+- platelets
+- alcohol_category
+- pa_met_min_week
+- pa_category
+- education_2level
+- indfmpir
+- income_quintile_harmonized
+- homa_ir
+- bp_sbp_sd
+- bp_dbp_sd
+- waist_height_ratio
+- on_ras_blocker
+- on_statin
+- egfr_ckd_epi_2021
+- uacr
+n_features: 27
+set_b_v2_count: 25
+added:
+- egfr_ckd_epi_2021
+- uacr
+label: cardio_metabolic_disease
+label_uses_egfr: false
+label_uses_uacr: false
+uacr_formula_nhanes: harmonized uacr = URXUMA/URXUCR*100 mg/g (URDACT not in export)
+uacr_formula_knhanes: harmonized uacr = urine_albumin/urine_creatinine*100 mg/g

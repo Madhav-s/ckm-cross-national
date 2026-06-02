@@ -1,0 +1,31 @@
+categorical:
+- alcohol_category
+- pa_category
+- education_2level
+missingness_indicator_threshold: 0.05
+set_b_v2_features:
+- bun
+- bun_creatinine_ratio
+- tg_hdl_ratio
+- tc_hdl_ratio
+- ldl_hdl_ratio
+- non_hdl
+- alt
+- ast
+- hemoglobin
+- hematocrit
+- rbc
+- wbc
+- platelets
+- alcohol_category
+- pa_met_min_week
+- pa_category
+- education_2level
+- indfmpir
+- income_quintile_harmonized
+- homa_ir
+- bp_sbp_sd
+- bp_dbp_sd
+- waist_height_ratio
+- on_ras_blocker
+- on_statin

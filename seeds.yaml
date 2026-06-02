@@ -6,8 +6,30 @@ derived_variables:
 quality_checks:
   random_state: 20260521
 
+phase4:
+  nhanes_split_seed: 20260521
+  knhanes_split_seed: 20260526
+  cv_fold_seed: 20260522
+  bootstrap_seed: 20260523
+  torch_seed: 20260524
+  mi_imputation_seed: 20260525
+
+forward_v2:
+  nhanes_ordinal_split_seed: 20260530
+  knhanes_ordinal_split_seed: 20260531
+  bootstrap_seed: 20260532
+  ordinal_model_seed: 20260533
+  # Train/test split: 67/33 (one third test, two thirds train) per outcome class,
+  # StratifiedShuffleSplit(test_size=1/3). NHANES uses nhanes_split_seed;
+  # KNHANES uses knhanes_split_seed. Professor instruction 2026-05-21.
+
 notes: |
-  All randomized steps (sample previews, quintile breakpoints) consume the seeds
-  defined here. No imputation, modeling, or class balancing occurs in this
-  pipeline phase; these seeds exist so that any deterministic preview
-  (e.g. .sample(n=10)) is reproducible.
+  All randomized steps (sample previews, quintile breakpoints, train/test
+  splits, CV folds, bootstrap resampling, PyTorch initialization, and MI
+  imputation draws) consume the seeds defined here. Phase 4 train/test splits
+  use a 67/33 rule (one third of each outcome class to test, two thirds to
+  train) via StratifiedShuffleSplit, stratified on advanced CKM (Stage 3/4
+  vs 0/1/2) only. Multiple imputation is used only in the pre-specified L2
+  logistic regression sensitivity analysis (m=10); primary models use
+  training-fold median/mode imputation unless the model natively handles
+  missing values.
