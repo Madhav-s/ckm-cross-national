@@ -1,0 +1,91 @@
+variable,set,nhanes_source,knhanes_source,unit,recode_rule,notes
+ID,id,,ID,,,KNHANES participant identifier (KNHANES only)
+SEQN,id,SEQN,,,,NHANES participant identifier (NHANES only)
+SDMVPSU,survey_design,SDMVPSU,,,,Masked NHANES variance PSU
+SDMVSTRA,survey_design,SDMVSTRA,,,,Masked NHANES variance stratum
+WTINTPRP,survey_design,WTINTPRP,,,,Secondary NHANES analytic weight (pre-pandemic interview weight); retained for sensitivity.
+WTMECPRP,survey_design,WTMECPRP,,,,Primary NHANES analytic weight (pre-pandemic MEC examination weight). Use this for NHANES-only weighted analyses and for any single-cycle subsample analysis.
+kstrata,survey_design,,kstrata,,,KNHANES variance stratum
+psu,survey_design,,psu,,,KNHANES primary sampling unit
+survey_year,survey_design,,year,,,KNHANES VIII survey year (2019/2020/2021)
+wt_itvex_3yr,survey_design,,wt_itvex / 3,,,Primary KNHANES analytic weight (annual interview+exam weight scaled 1/3 because KDCA does not provide a pooled 3-year integrated weight in the public VIII files). Use this for KNHANES-only weighted analyses.
+wt_itvex_annual,survey_design,,wt_itvex,,,Annual KNHANES interview+exam weight; retained for sensitivity / year-stratified analyses.
+wt_tot_3yr,survey_design,,wt_tot / 3,,,Annual KNHANES interview+exam+nutrition weight scaled 1/3; retained for nutrition-component sensitivity analyses.
+wt_tot_annual,survey_design,,wt_tot,,,Annual KNHANES interview+exam+nutrition weight; retained for sensitivity.
+age,A,RIDAGEYR,age,years,,
+bmi,A,BMXBMI,HE_BMI,kg/m^2,,
+bp_rule_used,A,derived,derived,,drop first reading if 3 valid; mean available if 1-2 valid,KNHANES uses the pre-computed `HE_sbp/HE_dbp` (mean of 2nd and 3rd readings).
+ckm_stage,A,derived,derived,,,
+ckm_stage_sensitivity_prevent10,A,derived,derived,,,Sensitivity stage using PREVENT >= 10% Stage 3 cut.
+dbp_mean,A,BPXODI1-3,HE_dbp,mmHg,,Both NHANES 2017-March 2020 and KNHANES VIII use automated oscillometric blood pressure measurement; the cross-national comparison is therefore measurement-mode-consistent.
+egfr_ckd_epi_2021,A,derived,derived,mL/min/1.73m^2,,
+fasting_glucose,A,LBXGLU,HE_glu,mg/dL,,NHANES fasting subsample only. KNHANES VIII HE_glu is fasting plasma glucose on the full examined sample.
+has_diabetes,A,"DIQ010, DIQ050, DIQ070, LBXGH, LBXGLU","DE1_dg, DE1_31, DE1_32, HE_HbA1c, HE_glu",,,Composite flag (self-report OR HbA1c >= 6.5 OR FG >= 126 OR meds).
+has_hypertension,A,"BPQ020, BPQ050A, BPXOSY*, BPXODI*","DI1_dg, DI1_2, HE_sbp, HE_dbp",,,Composite flag (self-report OR BP >=130/80 OR meds).
+hba1c,A,LBXGH,HE_HbA1c,%,,
+hdl,A,LBDHDD,HE_HDL_st2,mg/dL,,KNHANES HE_HDL_st2 is the adjusted HDL-C value harmonized across analytical batches.
+is_asian,A,RIDRETH3 == 6,1 (all rows by construction),,1 if RIDRETH3 == 6 (NHANES) or always 1 (KNHANES),"For KNHANES, is_asian = 1 for all participants by construction. Asian-specific BMI (>=23) and waist (>=80 women / >=90 men) thresholds were applied to all KNHANES participants. For NHANES, Asian-specific thresholds were applied only to participants with RIDRETH3 = 6 (Non-Hispanic Asian)."
+kdigo_category,A,derived,derived,,,
+ldl_martin_hopkins,A,derived,derived,mg/dL,,"Derived from TC, HDL, TG using Martin-Hopkins 180-cell factor; fasting TG missingness propagates in NHANES."
+on_antihypertensive,A,"BPQ020, BPQ050A",DI1_2,,NHANES skip-pattern recode using BPQ020 gateway and BPQ050A medication question. KNHANES DI1_2 treatment code mapped to 1 if any medication (codes 1-4); 0 if no treatment (code 5).,
+on_glucose_lowering,A,"DIQ010, DIQ050, DIQ070","DE1_31, DE1_32",,NHANES skip-pattern recode. KNHANES insulin (DE1_31) OR oral hypoglycemic (DE1_32) mapped to 1.,
+on_lipid_lowering,A,"BPQ080, BPQ090D, BPQ100D",DI2_2,,NHANES skip-pattern recode using BPQ080 high-cholesterol gateway. KNHANES DI2_2 treatment code mapped 1 if meds / 0 if no treatment.,
+prevent_10yr_total_cvd,A,derived,derived,%,,AHA PREVENT 10-year total CVD base model; NaN outside validated ranges (age 30-79; BMI 18.5-39.9; eGFR 15-140; SBP 90-200; TC 130-320; HDL 20-100).
+ridreth3,A,RIDRETH3,(not available),,,No NHANES RIDRETH3 analogue exists in KNHANES; NaN for KNHANES rows.
+sbp_mean,A,BPXOSY1-3,HE_sbp,mmHg,,Both NHANES 2017-March 2020 and KNHANES VIII use automated oscillometric blood pressure measurement; the cross-national comparison is therefore measurement-mode-consistent. NHANES uses the drop-first-of-3 rule; KNHANES `HE_sbp` is the final pre-computed mean of readings 2 and 3.
+self_reported_angina,A,MCQ160D,DI6_dg,,,"KNHANES DI6_dg = ""physician diagnosis of angina pectoris"". See knhanes_stage4_variable_audit.md."
+self_reported_chd,A,MCQ160C,(not available),,,KNHANES VIII has no separate coronary heart disease item; NaN for all KNHANES rows. Documented in manuscript/limitations.md.
+self_reported_hf,A,MCQ160B,(not available),,,KNHANES VIII has no self-reported heart-failure diagnosis variable; NaN for all KNHANES rows. Documented in manuscript/limitations.md.
+self_reported_mi,A,MCQ160E,DI5_dg,,,"KNHANES DI5_dg = ""physician diagnosis of myocardial infarction"". See knhanes_stage4_variable_audit.md."
+self_reported_stroke,A,MCQ160F,DI3_dg,,,"KNHANES DI3_dg = ""physician diagnosis of stroke (cerebrovascular accident)"". See knhanes_stage4_variable_audit.md."
+serum_creatinine,A,LBXSCR,HE_crea,mg/dL,,
+sex,A,RIAGENDR,sex,,"0=F, 1=M",
+smoking_current,A,"SMQ020, SMQ040","BS1_1, BS3_1",,"1=current every/some days, 0=never/former",
+smoking_status,A,"SMQ020, SMQ040","BS1_1, BS3_1",,never/former/current,
+total_cholesterol,A,LBXTC,HE_chol,mg/dL,,
+triglycerides,A,LBXTR,HE_TG,mg/dL,,NHANES fasting subsample only (about 50% of analytic rows). KNHANES VIII collects HE_TG on the full examined sample.
+uacr,A,derived,derived,mg/g,,
+urine_albumin,A,URXUMA,HE_Ualb,mg/L,,
+urine_creatinine,A,URXUCR,HE_Ucrea,mg/dL,,
+waist,A,BMXWAIST,HE_wc,cm,,
+alcohol_category,B,"ALQ121, ALQ130","BD1_11, BD2_1",,,Three-level harmonized category (none / moderate / heavy). Korean standard drink (about 10 g ethanol) is approximately comparable to the US standard drink (14 g ethanol); see manuscript for the conversion footnote.
+alp,B,LBXSAPSI,(not available),U/L,,NOT in the locked Set B intersection. KNHANES VIII does not contain an alkaline phosphatase variable.
+alt,B,LBXSATSI,HE_alt,U/L,,
+ast,B,LBXSASSI,HE_ast,U/L,,
+bun,B,LBXSBU,HE_BUN,mg/dL,,
+bun_creatinine_ratio,B,derived,derived,,,
+calcium,B,LBXSCA,(not available),mg/dL,,NOT in the locked Set B intersection. KNHANES VIII has only dietary intake; no serum calcium.
+education_2level,B,DMDEDUC2,edu,,<=HS vs college_plus,2-level harmonized education category. NHANES DMDEDUC2 does not separately code postgraduate education in the 2017-March 2020 cycle; the originally planned 3-level harmonization (<=HS / college / postgraduate) is not achievable from these data.
+ggt,B,LBXSGTSI,(not available),U/L,,NOT in the locked Set B intersection. KNHANES VIII does not contain a GGT variable.
+hematocrit,B,LBXHCT,HE_HCT,%,,
+hemoglobin,B,LBXHGB,HE_HB,g/dL,,
+income_quintile_harmonized,B,INDFMPIR + WTMECPRP,incm5 + wt_itvex_3yr,,population-weighted quintiles within each dataset,
+indfmpir,B,INDFMPIR,incm5,,,NHANES uses continuous poverty-income ratio; KNHANES uses ordinal income quintile (incm5).
+ldl_hdl_ratio,B,derived,derived,,,
+lymphocytes_pct,B,LBXLYPCT,(not available),%,,NOT in the locked Set B intersection. KNHANES VIII does not contain a differential lymphocyte percentage variable.
+mch,B,LBXMCHSI,HE_MCH,pg,,"Mean cell hemoglobin (pg). NHANES P_CBC labels LBXMCHSI as MCH (pg) and LBXMC as MCHC (g/dL); the user prompt mapping (HE_MCH + LBXMC, HE_MCHC + LBXMCHSI) was reversed against NHANES labels and was inverted here so cross-national values share units. Range check 22-34 pg."
+mchc,B,LBXMC,HE_MCHC,g/dL,,"Mean cell hemoglobin concentration (g/dL). See `mch` note: NHANES LBXMC is the MCHC value, not MCH. Range check 30-37 g/dL."
+mcv,B,LBXMCVSI,HE_MCV,fL,,Mean corpuscular volume. Range check 70-110 fL; out-of-range values are logged and preserved.
+neutrophils_pct,B,LBXNEPCT,(not available),%,,NOT in the locked Set B intersection. KNHANES VIII does not contain a differential neutrophil percentage variable.
+non_hdl,B,derived,derived,,,
+pa_category,B,derived from pa_met_min_week,derived from pa_met_min_week,,"inactive <600, meets 600-1200, exceeds >1200 MET-min/week",
+pa_met_min_week,B,"PAQ605/610/615, PAQ620/625/630, PAQ650/655/660, PAQ665/670/675","BE3_71..78, BE3_81..88, BE3_91..94",MET-min/week,,
+phosphate,B,LBXSPH,(not available),mg/dL,,NOT in the locked Set B intersection. KNHANES VIII does not contain a serum phosphate variable.
+platelets,B,LBXPLTSI,HE_Bplt,thousand cells/uL,,
+potassium,B,LBXSKSI,(not available),mmol/L,,NOT in the locked Set B intersection. KNHANES VIII has only urine potassium and dietary intake; no serum potassium.
+rbc,B,LBXRBCSI,HE_RBC,million cells/uL,,
+serum_albumin,B,LBXSAL,(not available),g/dL,,NOT in the locked Set B intersection. KNHANES VIII does not contain a serum-albumin variable (only urine).
+sodium,B,LBXSNASI,(not available),mmol/L,,NOT in the locked Set B intersection. KNHANES VIII has only urine sodium and dietary intake; no serum sodium.
+tc_hdl_ratio,B,derived,derived,,,
+tg_hdl_ratio,B,derived,derived,,,
+total_bilirubin,B,LBXSTB,(not available),mg/dL,,NOT in the locked Set B intersection. KNHANES VIII does not contain a serum total-bilirubin variable.
+total_protein,B,LBXSTP,(not available),g/dL,,NOT in the locked Set B intersection. KNHANES VIII does not contain a serum total-protein variable (only urine).
+urban_rural,B,not available in NHANES public-use,town_t (to verify),,not emitted for NHANES,Dropped from NHANES processed output. NHANES public-use files do not reliably provide participant-level urban/rural residence; urban/rural will be KNHANES-only and cannot support cross-national comparison.
+uric_acid,B,LBXSUA,HE_Uacid,mg/dL,,Serum uric acid. Range check 1-15 mg/dL; out-of-range values are logged to range_violations and preserved (not coerced).
+wbc,B,LBXWBCSI,HE_WBC,thousand cells/uL,,KNHANES VIII has total WBC only; the differential percentages are not in the public file.
+analytic_sample_no_cancer,audit,derived from cancer_history,derived from cancer_history,boolean,True if cancer_history is False or missing; False if True.,"analytic_sample_no_cancer is a Boolean indicator for a sensitivity sub-sample that excludes participants with any history of cancer. The primary analysis uses the full analytic sample regardless of cancer status, matching the approach of major published CKM analyses including Aggarwal et al."
+cancer_active_treatment,audit,MCQ220 + MCQ240A-D proxy,DC*_pt,binary,NHANES proxy: cancer history with diagnosis age within last 5 years; KNHANES: any cancer treatment flag == 1.,Added for CKM exclusion criteria audit; not used to exclude rows in Block A.
+cancer_history,audit,MCQ220,DC*_dg,binary,Any self-reported/doctor-diagnosed cancer history; no exclusions applied in Block A.,Added for CKM exclusion criteria audit.
+fasting_8h_plus,audit,PHAFSTHR,HE_fst,binary,1 if fasting_hours >= 8; 0 if <8; missing if fasting_hours missing.,Added during Block A fasting protocol verification.
+fasting_hours,audit,PHAFSTHR,HE_fst,hours,Invalid/refused/unknown codes set to missing; no staging changes made in Block A.,Added during Block A fasting protocol verification.
+knhanes_creatinine_traceability,audit,(NA),documentation flag,,,KNHANES creatinine traceability status = pending KDCA confirmation. See manuscript/limitations.md `KNHANES creatinine traceability pending KDCA confirmation` and outputs/verification_audit/triglyceride_assay_comparison.md.
